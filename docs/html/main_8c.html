@@ -1,0 +1,1240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gigantes de MDF: Referência do Arquivo src/main.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gigantes de MDF
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#enum-members">Enumerações</a> &#124;
+<a href="#func-members">Funções</a> &#124;
+<a href="#var-members">Variáveis</a>  </div>
+  <div class="headertitle"><div class="title">Referência do Arquivo main.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Firmware de bancada com acesso direto aos periféricos AVR.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;avr/io.h&gt;</code><br />
+<code>#include &lt;avr/interrupt.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para main.c:</div>
+<div class="dyncontent">
+<div class="center"><img src="main_8c__incl.png" border="0" usemap="#asrc_2main_8c" alt=""/></div>
+<map name="asrc_2main_8c" id="asrc_2main_8c">
+<area shape="rect" title="Firmware de bancada com acesso direto aos periféricos AVR." alt="" coords="151,5,240,31"/>
+<area shape="rect" href="config_8h.html" title="Parâmetros de calibração do chassi e do sensor." alt="" coords="5,79,79,104"/>
+<area shape="poly" title=" " alt="" coords="172,33,80,75,78,70,170,28"/>
+<area shape="rect" title=" " alt="" coords="103,79,186,104"/>
+<area shape="poly" title=" " alt="" coords="189,33,163,69,159,66,185,29"/>
+<area shape="rect" title=" " alt="" coords="211,79,281,104"/>
+<area shape="poly" title=" " alt="" coords="206,29,232,66,228,69,202,33"/>
+<area shape="rect" title=" " alt="" coords="306,79,421,104"/>
+<area shape="poly" title=" " alt="" coords="223,28,324,71,322,76,221,33"/>
+<area shape="rect" title=" " alt="" coords="7,152,77,177"/>
+<area shape="poly" title=" " alt="" coords="45,104,45,138,39,138,39,104"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:a9d4630b1e0c310d9b8c562abd8114c49" id="r_a9d4630b1e0c310d9b8c562abd8114c49"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a> { <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97">PRONTO</a>
+, <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934">BLOQUEADO</a>
+, <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d">GIRANDO</a>
+, <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7">ELIMINADO</a>
+ }</td></tr>
+<tr class="separator:a9d4630b1e0c310d9b8c562abd8114c49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e352fbe26ea6cfc595e5e3a26506421" id="r_a7e352fbe26ea6cfc595e5e3a26506421"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a> { <br />
+&#160;&#160;<a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7">PARAR</a>
+, <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a37bf7580bcae533900ff348026724e35">FRENTE</a>
+, <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421abed02005ef92308e7a34ce44e9cdbc1d">RE</a>
+, <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a2357e90b5b6d93e8cfc3e9b58a687f91">ESQUERDA</a>
+, <br />
+&#160;&#160;<a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a610b34ff160b74eb5e3b89aa35ea1671">DIREITA</a>
+<br />
+ }</td></tr>
+<tr class="separator:a7e352fbe26ea6cfc595e5e3a26506421"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a7e613b11c59c252eab8eff648dc02dd3" id="r_a7e613b11c59c252eab8eff648dc02dd3"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7e613b11c59c252eab8eff648dc02dd3">tempoMs</a> (void)</td></tr>
+<tr class="separator:a7e613b11c59c252eab8eff648dc02dd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9e06486e8f26165d5f25385d8218588" id="r_aa9e06486e8f26165d5f25385d8218588"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aa9e06486e8f26165d5f25385d8218588">passou</a> (uint32_t agora, uint32_t desde, uint16_t prazo)</td></tr>
+<tr class="separator:aa9e06486e8f26165d5f25385d8218588"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbb267a121331e556b248aa3e3b4859c" id="r_acbb267a121331e556b248aa3e3b4859c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#acbb267a121331e556b248aa3e3b4859c">mostrarVidas</a> (void)</td></tr>
+<tr class="memdesc:acbb267a121331e556b248aa3e3b4859c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra as vidas em A1, A2 e A3, com nível alto para acender.  <br /></td></tr>
+<tr class="separator:acbb267a121331e556b248aa3e3b4859c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a677e64b816e6902da30e64772d7b05b6" id="r_a677e64b816e6902da30e64772d7b05b6"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a677e64b816e6902da30e64772d7b05b6">demonstrarLed</a> (bool ligado)</td></tr>
+<tr class="memdesc:a677e64b816e6902da30e64772d7b05b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controla D13 e reinicia a contagem de cada demonstração.  <br /></td></tr>
+<tr class="separator:a677e64b816e6902da30e64772d7b05b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aade9a452387be4e6955c3988f74de13f" id="r_aade9a452387be4e6955c3988f74de13f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aade9a452387be4e6955c3988f74de13f">aplicarMovimento</a> (<a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a> novo, uint8_t pwm)</td></tr>
+<tr class="memdesc:aade9a452387be4e6955c3988f74de13f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desliga os enables antes de mudar o sentido das rodas.  <br /></td></tr>
+<tr class="separator:aade9a452387be4e6955c3988f74de13f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32ddb864e0cc92556ba90573f408572b" id="r_a32ddb864e0cc92556ba90573f408572b"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a32ddb864e0cc92556ba90573f408572b">lerAdc</a> (void)</td></tr>
+<tr class="separator:a32ddb864e0cc92556ba90573f408572b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1af659842f7960384afc89cf9a61769" id="r_ab1af659842f7960384afc89cf9a61769"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ab1af659842f7960384afc89cf9a61769">enviar</a> (char caractere)</td></tr>
+<tr class="separator:ab1af659842f7960384afc89cf9a61769"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7548ddbe234f78ee73474e4c4e950321" id="r_a7548ddbe234f78ee73474e4c4e950321"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7548ddbe234f78ee73474e4c4e950321">mostrarAdc</a> (void)</td></tr>
+<tr class="separator:a7548ddbe234f78ee73474e4c4e950321"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a001a314abbf692adf576a93eeffa7da9" id="r_a001a314abbf692adf576a93eeffa7da9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a001a314abbf692adf576a93eeffa7da9">restaurarVidas</a> (void)</td></tr>
+<tr class="separator:a001a314abbf692adf576a93eeffa7da9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4aa5f040f225e035639d21dca18d96f2" id="r_a4aa5f040f225e035639d21dca18d96f2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a4aa5f040f225e035639d21dca18d96f2">atualizarBotao</a> (uint32_t agora)</td></tr>
+<tr class="separator:a4aa5f040f225e035639d21dca18d96f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43c253999242a754c91289210f6b71d7" id="r_a43c253999242a754c91289210f6b71d7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a43c253999242a754c91289210f6b71d7">atualizarMovimento</a> (uint32_t agora)</td></tr>
+<tr class="separator:a43c253999242a754c91289210f6b71d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a491a2c84c094e3b5519c82facb162b47" id="r_a491a2c84c094e3b5519c82facb162b47"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a491a2c84c094e3b5519c82facb162b47">atualizarSensor</a> (uint32_t agora)</td></tr>
+<tr class="memdesc:a491a2c84c094e3b5519c82facb162b47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detecta uma transição de escuro para claro, com histerese.  <br /></td></tr>
+<tr class="separator:a491a2c84c094e3b5519c82facb162b47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6e71f0d81b626d3ac4cd8992cba678b" id="r_ad6e71f0d81b626d3ac4cd8992cba678b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ad6e71f0d81b626d3ac4cd8992cba678b">interpretarComando</a> (char comando, uint32_t agora)</td></tr>
+<tr class="separator:ad6e71f0d81b626d3ac4cd8992cba678b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa64c6dce15e9de9105b4ae9533c9a267" id="r_aa64c6dce15e9de9105b4ae9533c9a267"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aa64c6dce15e9de9105b4ae9533c9a267">ISR</a> (PCINT0_vect)</td></tr>
+<tr class="memdesc:aa64c6dce15e9de9105b4ae9533c9a267"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detecta a borda inicial do sinal UART recebido em D10.  <br /></td></tr>
+<tr class="separator:aa64c6dce15e9de9105b4ae9533c9a267"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5686c229bdef50123688ab6cb1404230" id="r_a5686c229bdef50123688ab6cb1404230"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a5686c229bdef50123688ab6cb1404230">ISR</a> (TIMER2_COMPA_vect)</td></tr>
+<tr class="memdesc:a5686c229bdef50123688ab6cb1404230"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida início e parada, amostra oito bits e enfileira o byte.  <br /></td></tr>
+<tr class="separator:a5686c229bdef50123688ab6cb1404230"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad39420cdd896dd12c68e36313139d0a5" id="r_ad39420cdd896dd12c68e36313139d0a5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ad39420cdd896dd12c68e36313139d0a5">ISR</a> (TIMER1_COMPA_vect)</td></tr>
+<tr class="separator:ad39420cdd896dd12c68e36313139d0a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afea150fcd685610cb9f7672fce361e53" id="r_afea150fcd685610cb9f7672fce361e53"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#afea150fcd685610cb9f7672fce361e53">ISR</a> (INT0_vect)</td></tr>
+<tr class="separator:afea150fcd685610cb9f7672fce361e53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e097df9de383ec093e7f9f13f9e06f9" id="r_a6e097df9de383ec093e7f9f13f9e06f9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a6e097df9de383ec093e7f9f13f9e06f9">iniciarRobo</a> (void)</td></tr>
+<tr class="separator:a6e097df9de383ec093e7f9f13f9e06f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabfe749e90e5f167c0bfdd248ee79a31" id="r_aabfe749e90e5f167c0bfdd248ee79a31"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aabfe749e90e5f167c0bfdd248ee79a31">executarRobo</a> (void)</td></tr>
+<tr class="separator:aabfe749e90e5f167c0bfdd248ee79a31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+<tr class="separator:a840291bc02cba5474a4cb46a9b9566fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:ae8d63179023e3a9747841d0c57613b6e" id="r_ae8d63179023e3a9747841d0c57613b6e"><td class="memItemLeft" align="right" valign="top">static volatile uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ae8d63179023e3a9747841d0c57613b6e">relogioMs</a> = 0</td></tr>
+<tr class="separator:ae8d63179023e3a9747841d0c57613b6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35db91436ed63298b8e99560b33a4187" id="r_a35db91436ed63298b8e99560b33a4187"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a35db91436ed63298b8e99560b33a4187">pediuReset</a> = 0</td></tr>
+<tr class="separator:a35db91436ed63298b8e99560b33a4187"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1572806c28cdb5726cccf4791a94cfba" id="r_a1572806c28cdb5726cccf4791a94cfba"><td class="memItemLeft" align="right" valign="top">static volatile uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a1572806c28cdb5726cccf4791a94cfba">faseLed</a> = 0</td></tr>
+<tr class="separator:a1572806c28cdb5726cccf4791a94cfba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5b3acbc0b8ca3a64830336402172706" id="r_af5b3acbc0b8ca3a64830336402172706"><td class="memItemLeft" align="right" valign="top">static volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#af5b3acbc0b8ca3a64830336402172706">demonstracao</a> = false</td></tr>
+<tr class="separator:af5b3acbc0b8ca3a64830336402172706"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cd4121944dba2244e7338b0d2541d25" id="r_a9cd4121944dba2244e7338b0d2541d25"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a9cd4121944dba2244e7338b0d2541d25">filaBt</a> [8]</td></tr>
+<tr class="separator:a9cd4121944dba2244e7338b0d2541d25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe3dada3339e8dcb878cb8dd6d220b26" id="r_abe3dada3339e8dcb878cb8dd6d220b26"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#abe3dada3339e8dcb878cb8dd6d220b26">entradaBt</a> = 0</td></tr>
+<tr class="separator:abe3dada3339e8dcb878cb8dd6d220b26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1b0befe1c00ee8ca16f4869df949be9" id="r_ae1b0befe1c00ee8ca16f4869df949be9"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ae1b0befe1c00ee8ca16f4869df949be9">saidaBt</a> = 0</td></tr>
+<tr class="separator:ae1b0befe1c00ee8ca16f4869df949be9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38d08ce5407a4658646c1ddaf8c5c960" id="r_a38d08ce5407a4658646c1ddaf8c5c960"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a38d08ce5407a4658646c1ddaf8c5c960">byteBt</a> = 0</td></tr>
+<tr class="separator:a38d08ce5407a4658646c1ddaf8c5c960"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2bffd4657db2db5f5c94f1c7778c08ad" id="r_a2bffd4657db2db5f5c94f1c7778c08ad"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a2bffd4657db2db5f5c94f1c7778c08ad">bitBt</a> = 0</td></tr>
+<tr class="separator:a2bffd4657db2db5f5c94f1c7778c08ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1152c324c35402f12adc06b09a2769cc" id="r_a1152c324c35402f12adc06b09a2769cc"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a1152c324c35402f12adc06b09a2769cc">estado</a> = <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97">PRONTO</a></td></tr>
+<tr class="separator:a1152c324c35402f12adc06b09a2769cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a962683850ea16320ee5a3848e60f33fc" id="r_a962683850ea16320ee5a3848e60f33fc"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a962683850ea16320ee5a3848e60f33fc">movimento</a> = <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7">PARAR</a></td></tr>
+<tr class="separator:a962683850ea16320ee5a3848e60f33fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95481bcece7922e619e51af5e454d41d" id="r_a95481bcece7922e619e51af5e454d41d"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a95481bcece7922e619e51af5e454d41d">vidas</a> = 3</td></tr>
+<tr class="separator:a95481bcece7922e619e51af5e454d41d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbf79997ed132439f14626118b74d834" id="r_adbf79997ed132439f14626118b74d834"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#adbf79997ed132439f14626118b74d834">leiturasAltas</a> = 0</td></tr>
+<tr class="separator:adbf79997ed132439f14626118b74d834"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54a933265973a66aa0633f4c16ea52f8" id="r_a54a933265973a66aa0633f4c16ea52f8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a54a933265973a66aa0633f4c16ea52f8">sensorArmado</a> = false</td></tr>
+<tr class="separator:a54a933265973a66aa0633f4c16ea52f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23dc9adc46060a0f0199d06134f3367e" id="r_a23dc9adc46060a0f0199d06134f3367e"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a23dc9adc46060a0f0199d06134f3367e">botaoEmDebounce</a> = false</td></tr>
+<tr class="separator:a23dc9adc46060a0f0199d06134f3367e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a05ece4482c84be2cc3f0b98e06af81" id="r_a6a05ece4482c84be2cc3f0b98e06af81"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a6a05ece4482c84be2cc3f0b98e06af81">inicioDebounce</a> = 0</td></tr>
+<tr class="separator:a6a05ece4482c84be2cc3f0b98e06af81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac56ec8988753c396c7fb614519cbcdb6" id="r_ac56ec8988753c396c7fb614519cbcdb6"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ac56ec8988753c396c7fb614519cbcdb6">inicioEstado</a> = 0</td></tr>
+<tr class="separator:ac56ec8988753c396c7fb614519cbcdb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29c4fbddeab04127238b117d7d20272b" id="r_a29c4fbddeab04127238b117d7d20272b"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a29c4fbddeab04127238b117d7d20272b">ultimoComando</a> = 0</td></tr>
+<tr class="separator:a29c4fbddeab04127238b117d7d20272b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfd710104e00fbffbdd7111bd197a896" id="r_acfd710104e00fbffbdd7111bd197a896"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#acfd710104e00fbffbdd7111bd197a896">ultimaLeitura</a> = 0</td></tr>
+<tr class="separator:acfd710104e00fbffbdd7111bd197a896"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af13658947c98e8335378a938ea2de34f" id="r_af13658947c98e8335378a938ea2de34f"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#af13658947c98e8335378a938ea2de34f">valorAdc</a> = 0</td></tr>
+<tr class="separator:af13658947c98e8335378a938ea2de34f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Firmware de bancada com acesso direto aos periféricos AVR. </p>
+</div><h2 class="groupheader">Enumerações</h2>
+<a id="a9d4630b1e0c310d9b8c562abd8114c49" name="a9d4630b1e0c310d9b8c562abd8114c49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d4630b1e0c310d9b8c562abd8114c49">&#9670;&#160;</a></span>Estado</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97" name="a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97"></a>PRONTO&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934" name="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934"></a>BLOQUEADO&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d" name="a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d"></a>GIRANDO&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7" name="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7"></a>ELIMINADO&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a7e352fbe26ea6cfc595e5e3a26506421" name="a7e352fbe26ea6cfc595e5e3a26506421"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e352fbe26ea6cfc595e5e3a26506421">&#9670;&#160;</a></span>Movimento</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7" name="a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7"></a>PARAR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a7e352fbe26ea6cfc595e5e3a26506421a37bf7580bcae533900ff348026724e35" name="a7e352fbe26ea6cfc595e5e3a26506421a37bf7580bcae533900ff348026724e35"></a>FRENTE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a7e352fbe26ea6cfc595e5e3a26506421abed02005ef92308e7a34ce44e9cdbc1d" name="a7e352fbe26ea6cfc595e5e3a26506421abed02005ef92308e7a34ce44e9cdbc1d"></a>RE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a7e352fbe26ea6cfc595e5e3a26506421a2357e90b5b6d93e8cfc3e9b58a687f91" name="a7e352fbe26ea6cfc595e5e3a26506421a2357e90b5b6d93e8cfc3e9b58a687f91"></a>ESQUERDA&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a7e352fbe26ea6cfc595e5e3a26506421a610b34ff160b74eb5e3b89aa35ea1671" name="a7e352fbe26ea6cfc595e5e3a26506421a610b34ff160b74eb5e3b89aa35ea1671"></a>DIREITA&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Funções</h2>
+<a id="aade9a452387be4e6955c3988f74de13f" name="aade9a452387be4e6955c3988f74de13f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aade9a452387be4e6955c3988f74de13f">&#9670;&#160;</a></span>aplicarMovimento()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void aplicarMovimento </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a>&#160;</td>
+          <td class="paramname"><em>novo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>pwm</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Desliga os enables antes de mudar o sentido das rodas. </p>
+
+</div>
+</div>
+<a id="a4aa5f040f225e035639d21dca18d96f2" name="a4aa5f040f225e035639d21dca18d96f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aa5f040f225e035639d21dca18d96f2">&#9670;&#160;</a></span>atualizarBotao()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void atualizarBotao </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>agora</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a43c253999242a754c91289210f6b71d7" name="a43c253999242a754c91289210f6b71d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43c253999242a754c91289210f6b71d7">&#9670;&#160;</a></span>atualizarMovimento()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void atualizarMovimento </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>agora</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a491a2c84c094e3b5519c82facb162b47" name="a491a2c84c094e3b5519c82facb162b47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a491a2c84c094e3b5519c82facb162b47">&#9670;&#160;</a></span>atualizarSensor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void atualizarSensor </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>agora</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Detecta uma transição de escuro para claro, com histerese. </p>
+
+</div>
+</div>
+<a id="a677e64b816e6902da30e64772d7b05b6" name="a677e64b816e6902da30e64772d7b05b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a677e64b816e6902da30e64772d7b05b6">&#9670;&#160;</a></span>demonstrarLed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void demonstrarLed </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>ligado</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Controla D13 e reinicia a contagem de cada demonstração. </p>
+
+</div>
+</div>
+<a id="ab1af659842f7960384afc89cf9a61769" name="ab1af659842f7960384afc89cf9a61769"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1af659842f7960384afc89cf9a61769">&#9670;&#160;</a></span>enviar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void enviar </td>
+          <td>(</td>
+          <td class="paramtype">char&#160;</td>
+          <td class="paramname"><em>caractere</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aabfe749e90e5f167c0bfdd248ee79a31" name="aabfe749e90e5f167c0bfdd248ee79a31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabfe749e90e5f167c0bfdd248ee79a31">&#9670;&#160;</a></span>executarRobo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void executarRobo </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6e097df9de383ec093e7f9f13f9e06f9" name="a6e097df9de383ec093e7f9f13f9e06f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e097df9de383ec093e7f9f13f9e06f9">&#9670;&#160;</a></span>iniciarRobo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void iniciarRobo </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad6e71f0d81b626d3ac4cd8992cba678b" name="ad6e71f0d81b626d3ac4cd8992cba678b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6e71f0d81b626d3ac4cd8992cba678b">&#9670;&#160;</a></span>interpretarComando()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void interpretarComando </td>
+          <td>(</td>
+          <td class="paramtype">char&#160;</td>
+          <td class="paramname"><em>comando</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>agora</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afea150fcd685610cb9f7672fce361e53" name="afea150fcd685610cb9f7672fce361e53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afea150fcd685610cb9f7672fce361e53">&#9670;&#160;</a></span>ISR() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ISR </td>
+          <td>(</td>
+          <td class="paramtype">INT0_vect&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa64c6dce15e9de9105b4ae9533c9a267" name="aa64c6dce15e9de9105b4ae9533c9a267"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa64c6dce15e9de9105b4ae9533c9a267">&#9670;&#160;</a></span>ISR() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ISR </td>
+          <td>(</td>
+          <td class="paramtype">PCINT0_vect&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detecta a borda inicial do sinal UART recebido em D10. </p>
+
+</div>
+</div>
+<a id="ad39420cdd896dd12c68e36313139d0a5" name="ad39420cdd896dd12c68e36313139d0a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad39420cdd896dd12c68e36313139d0a5">&#9670;&#160;</a></span>ISR() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ISR </td>
+          <td>(</td>
+          <td class="paramtype">TIMER1_COMPA_vect&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5686c229bdef50123688ab6cb1404230" name="a5686c229bdef50123688ab6cb1404230"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5686c229bdef50123688ab6cb1404230">&#9670;&#160;</a></span>ISR() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ISR </td>
+          <td>(</td>
+          <td class="paramtype">TIMER2_COMPA_vect&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valida início e parada, amostra oito bits e enfileira o byte. </p>
+
+</div>
+</div>
+<a id="a32ddb864e0cc92556ba90573f408572b" name="a32ddb864e0cc92556ba90573f408572b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32ddb864e0cc92556ba90573f408572b">&#9670;&#160;</a></span>lerAdc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint16_t lerAdc </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a840291bc02cba5474a4cb46a9b9566fe">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7548ddbe234f78ee73474e4c4e950321" name="a7548ddbe234f78ee73474e4c4e950321"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7548ddbe234f78ee73474e4c4e950321">&#9670;&#160;</a></span>mostrarAdc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mostrarAdc </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acbb267a121331e556b248aa3e3b4859c" name="acbb267a121331e556b248aa3e3b4859c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbb267a121331e556b248aa3e3b4859c">&#9670;&#160;</a></span>mostrarVidas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mostrarVidas </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mostra as vidas em A1, A2 e A3, com nível alto para acender. </p>
+
+</div>
+</div>
+<a id="aa9e06486e8f26165d5f25385d8218588" name="aa9e06486e8f26165d5f25385d8218588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9e06486e8f26165d5f25385d8218588">&#9670;&#160;</a></span>passou()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool passou </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>agora</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>desde</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>prazo</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a001a314abbf692adf576a93eeffa7da9" name="a001a314abbf692adf576a93eeffa7da9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a001a314abbf692adf576a93eeffa7da9">&#9670;&#160;</a></span>restaurarVidas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void restaurarVidas </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7e613b11c59c252eab8eff648dc02dd3" name="a7e613b11c59c252eab8eff648dc02dd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e613b11c59c252eab8eff648dc02dd3">&#9670;&#160;</a></span>tempoMs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static uint32_t tempoMs </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Variáveis</h2>
+<a id="a2bffd4657db2db5f5c94f1c7778c08ad" name="a2bffd4657db2db5f5c94f1c7778c08ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bffd4657db2db5f5c94f1c7778c08ad">&#9670;&#160;</a></span>bitBt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t bitBt = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a23dc9adc46060a0f0199d06134f3367e" name="a23dc9adc46060a0f0199d06134f3367e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23dc9adc46060a0f0199d06134f3367e">&#9670;&#160;</a></span>botaoEmDebounce</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool botaoEmDebounce = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a38d08ce5407a4658646c1ddaf8c5c960" name="a38d08ce5407a4658646c1ddaf8c5c960"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38d08ce5407a4658646c1ddaf8c5c960">&#9670;&#160;</a></span>byteBt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t byteBt = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af5b3acbc0b8ca3a64830336402172706" name="af5b3acbc0b8ca3a64830336402172706"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5b3acbc0b8ca3a64830336402172706">&#9670;&#160;</a></span>demonstracao</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool demonstracao = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abe3dada3339e8dcb878cb8dd6d220b26" name="abe3dada3339e8dcb878cb8dd6d220b26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe3dada3339e8dcb878cb8dd6d220b26">&#9670;&#160;</a></span>entradaBt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t entradaBt = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1152c324c35402f12adc06b09a2769cc" name="a1152c324c35402f12adc06b09a2769cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1152c324c35402f12adc06b09a2769cc">&#9670;&#160;</a></span>estado</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a> estado = <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97">PRONTO</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1572806c28cdb5726cccf4791a94cfba" name="a1572806c28cdb5726cccf4791a94cfba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1572806c28cdb5726cccf4791a94cfba">&#9670;&#160;</a></span>faseLed</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint16_t faseLed = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9cd4121944dba2244e7338b0d2541d25" name="a9cd4121944dba2244e7338b0d2541d25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cd4121944dba2244e7338b0d2541d25">&#9670;&#160;</a></span>filaBt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t filaBt[8]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6a05ece4482c84be2cc3f0b98e06af81" name="a6a05ece4482c84be2cc3f0b98e06af81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a05ece4482c84be2cc3f0b98e06af81">&#9670;&#160;</a></span>inicioDebounce</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t inicioDebounce = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac56ec8988753c396c7fb614519cbcdb6" name="ac56ec8988753c396c7fb614519cbcdb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac56ec8988753c396c7fb614519cbcdb6">&#9670;&#160;</a></span>inicioEstado</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t inicioEstado = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adbf79997ed132439f14626118b74d834" name="adbf79997ed132439f14626118b74d834"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbf79997ed132439f14626118b74d834">&#9670;&#160;</a></span>leiturasAltas</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t leiturasAltas = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a962683850ea16320ee5a3848e60f33fc" name="a962683850ea16320ee5a3848e60f33fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a962683850ea16320ee5a3848e60f33fc">&#9670;&#160;</a></span>movimento</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a> movimento = <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7">PARAR</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a35db91436ed63298b8e99560b33a4187" name="a35db91436ed63298b8e99560b33a4187"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35db91436ed63298b8e99560b33a4187">&#9670;&#160;</a></span>pediuReset</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t pediuReset = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae8d63179023e3a9747841d0c57613b6e" name="ae8d63179023e3a9747841d0c57613b6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8d63179023e3a9747841d0c57613b6e">&#9670;&#160;</a></span>relogioMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint32_t relogioMs = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae1b0befe1c00ee8ca16f4869df949be9" name="ae1b0befe1c00ee8ca16f4869df949be9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1b0befe1c00ee8ca16f4869df949be9">&#9670;&#160;</a></span>saidaBt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t saidaBt = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a54a933265973a66aa0633f4c16ea52f8" name="a54a933265973a66aa0633f4c16ea52f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54a933265973a66aa0633f4c16ea52f8">&#9670;&#160;</a></span>sensorArmado</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sensorArmado = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acfd710104e00fbffbdd7111bd197a896" name="acfd710104e00fbffbdd7111bd197a896"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfd710104e00fbffbdd7111bd197a896">&#9670;&#160;</a></span>ultimaLeitura</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ultimaLeitura = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a29c4fbddeab04127238b117d7d20272b" name="a29c4fbddeab04127238b117d7d20272b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29c4fbddeab04127238b117d7d20272b">&#9670;&#160;</a></span>ultimoComando</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ultimoComando = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af13658947c98e8335378a938ea2de34f" name="af13658947c98e8335378a938ea2de34f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af13658947c98e8335378a938ea2de34f">&#9670;&#160;</a></span>valorAdc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t valorAdc = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a95481bcece7922e619e51af5e454d41d" name="a95481bcece7922e619e51af5e454d41d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95481bcece7922e619e51af5e454d41d">&#9670;&#160;</a></span>vidas</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t vidas = 3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

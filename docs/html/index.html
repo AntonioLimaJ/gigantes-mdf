@@ -1,0 +1,164 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gigantes de MDF: Gigantes de MDF · Arduino Uno R3</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gigantes de MDF
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Gigantes de MDF · Arduino Uno R3 </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_README"></a> Firmware em C11 para o ATmega328P de 16 MHz. O arquivo <code><a class="el" href="main_8c.html" title="Firmware de bancada com acesso direto aos periféricos AVR.">src/main.c</a></code> tem o próprio <code><a class="el" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main()</a></code> e acessa diretamente os registradores do AVR. Usa os cabeçalhos da avr-libc, sem o núcleo Arduino. Confirme com o professor como a regra de bibliotecas do edital se aplica aos cabeçalhos do compilador.</p>
+<p>Esta versão usa um LED comum na frente, comandado pelo pino D13. Com o Arduino desligado, ligue D13 a um resistor de 330 Ω, o resistor ao ânodo do LED (perna longa) e o cátodo (perna curta) ao GND. O LED integrado acompanha o LED externo. Esta montagem usa iluminação de demonstração. Confirme com o professor se ela é aceita para a entrega.</p>
+<h1><a class="anchor" id="autotoc_md1"></a>
+Compile e grave o Uno R3 pela USB</h1>
+<p>Em Debian ou Ubuntu, instale as ferramentas e abra um terminal na pasta que contém o Makefile.</p>
+<div class="fragment"><div class="line">sudo apt install make gcc-avr avr-libc binutils-avr avrdude</div>
+<div class="line">make</div>
+</div><!-- fragment --><p>O Makefile gera <code>build/gigantes_mdf.elf</code> e <code>build/gigantes_mdf.hex</code>. O ZIP também inclui uma cópia já compilada em <code>gigantes_mdf.hex</code>. Use o arquivo em <code>build/</code> para gravar alterações feitas no código.</p>
+<p>Conecte o Uno por USB de dados. Feche o Monitor Serial antes de gravar. Execute o comando a seguir, trocando <code>/dev/ttyACM0</code> pela porta do Uno.</p>
+<div class="fragment"><div class="line">make upload PORT=/dev/ttyACM0</div>
+</div><!-- fragment --><p>No Windows, com o AVRDUDE no PATH, você pode gravar o HEX já compilado pelo PowerShell. Abra a pasta extraída e troque <code>COM3</code> pela porta exibida para o Uno no Gerenciador de Dispositivos.</p>
+<div class="fragment"><div class="line">avrdude -p m328p -c arduino -P COM3 -b 115200 -D -U flash:w:gigantes_mdf.hex:i</div>
+</div><!-- fragment --><p>A gravação usa o bootloader padrão do Uno R3. Depois dela, abra um terminal serial em <b>9600 baud, 8N1</b>. O Monitor Serial do Arduino IDE também pode ser usado apenas como terminal. Envie uma letra maiúscula por vez.</p>
+<h1><a class="anchor" id="autotoc_md2"></a>
+Comandos de bancada</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Comando   </th><th class="markdownTableHeadNone">Ação    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>T</code>   </td><td class="markdownTableBodyNone">Alterna o LED frontal. Um toque inicia a sequência de 1 s aceso e 1 s apagado, em repetição. Outro toque desliga.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>P</code>   </td><td class="markdownTableBodyNone">Mostra a última leitura válida do LDR em A0, de 0 a 1023. Durante o bloqueio mantém o último valor.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>F</code> / <code>B</code>   </td><td class="markdownTableBodyNone">Avança / recua.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>L</code> / <code>R</code>   </td><td class="markdownTableBodyNone">Gira à esquerda / direita.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>S</code>   </td><td class="markdownTableBodyNone">Para o movimento atual, inclusive um giro em andamento.   </td></tr>
+</table>
+<p>O robô inicia parado e os comandos manuais expiram após 700 ms. O teste de movimento pode começar com as rodas suspensas. A USB do Uno continua disponível para diagnóstico e comandos. O aplicativo pode enviar os comandos de movimento e parada pelo Bluetooth.</p>
+<h1><a class="anchor" id="autotoc_md3"></a>
+Controle pelo celular</h1>
+<p>O conector <code>HC-5</code> no KiCad tem GND no pino 1, 5 V no pino 2, sinal do Uno para o módulo no pino 3 (D11 pelo divisor R1/R2) e sinal do módulo para o Uno no pino 4 (D10). Confira a ordem dos sinais e a tensão de alimentação do seu módulo antes de encaixá-lo. O firmware recebe em D10 por UART em software usando interrupção de mudança de pino e Timer2. D11 fica em nível de repouso e o firmware só recebe comandos pelo Bluetooth. A leitura <code>P</code> está disponível pela USB.</p>
+<ol type="1">
+<li>Use um aplicativo compatível com o perfil do seu módulo. Para um módulo HC-05 em modo de dados, use um aplicativo de terminal ou controle Bluetooth Classic com suporte a SPP.</li>
+<li>Configure o módulo para UART em <b>9600 baud, 8N1</b> no modo de dados. Essa configuração é entre o módulo e o Uno. No celular, pareie e conecte ao módulo pelo aplicativo.</li>
+<li>Configure os botões para enviar caracteres de texto maiúsculos. Use <code>F</code> para frente, <code>B</code> para ré, <code>L</code> para esquerda, <code>R</code> para direita e <code>S</code> para parar.</li>
+<li>Configure o aplicativo para repetir a letra enquanto o botão estiver pressionado (por exemplo, a cada 200 ms) e enviar <code>S</code> ao soltar. Sem renovação, o Uno para o movimento manual após 700 ms. Aplicativos que enviam uma única letra ainda permitem testar movimentos curtos. Configure a repetição para movimento contínuo.</li>
+</ol>
+<h1><a class="anchor" id="autotoc_md4"></a>
+Análise do esquema KiCad</h1>
+<p>Crie um botão <strong>Luz frontal</strong> que envie <code>T</code> uma vez por toque. Desative a repetição nesse botão e deixe a ação ao soltar vazia.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Função   </th><th class="markdownTableHeadNone">Pinos do Uno   </th><th class="markdownTableHeadNone">Evidência no esquema    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Motor 1   </td><td class="markdownTableBodyNone">D5 PWM, D4 e D3 direção   </td><td class="markdownTableBodyNone">L293D, EN1,2 e entradas 1A/2A    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Motor 2   </td><td class="markdownTableBodyNone">D6 PWM, D7 e D8 direção   </td><td class="markdownTableBodyNone">L293D, EN3,4 e entradas 3A/4A    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Vidas   </td><td class="markdownTableBodyNone">A1, A2, A3   </td><td class="markdownTableBodyNone">Saídas ativas em nível alto, com R4–R6 de 330 Ω no retorno ao GND    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Botão de vidas   </td><td class="markdownTableBodyNone">D2 / INT0   </td><td class="markdownTableBodyNone">R3 de 10 kΩ para GND. O botão aplica 5 V ao pressionar    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">LDR   </td><td class="markdownTableBodyNone">A0 / ADC0   </td><td class="markdownTableBodyNone">LDR entre 5 V e A0. R7 de 10 kΩ para GND e C8 de 100 nF em A0. Mais luz eleva a leitura    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Luz frontal   </td><td class="markdownTableBodyNone">D13   </td><td class="markdownTableBodyNone">LED comum com resistor de 330 Ω em série    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">USB serial   </td><td class="markdownTableBodyNone">D0 e D1   </td><td class="markdownTableBodyNone">Sem ligação a periféricos da PCB    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Bluetooth   </td><td class="markdownTableBodyNone">D10 (recepção), D11 (repouso)   </td><td class="markdownTableBodyNone">Conector HC-5, pinos 4 e 3   </td></tr>
+</table>
+<p>O L293D tem alimentação lógica de 5 V do Uno e alimentação dos motores na mesma rede VIN que entra no Uno. Confira a tensão e a corrente dos motores com os componentes que o grupo montou. O esquema tem os enables dos motores em nível baixo por resistores de 10 kΩ durante o reset.</p>
+<p>A checagem do KiCad indicou zero pads sem conexão e zero divergências entre PCB e esquemático. Também listou três pontas de trilha pendentes, sete sobreposições de serigrafia e 37 avisos de bibliotecas de footprints indisponíveis neste ambiente. Essas verificações são do projeto digital. A montagem física e as dimensões mecânicas exigem conferência no protótipo.</p>
+<h1><a class="anchor" id="autotoc_md5"></a>
+Teste e calibração</h1>
+<p>Calibre com o LED frontal desligado. No Monitor Serial pelo USB, envie P para medir a maior leitura com luz ambiente e a menor leitura estável com uma lanterna LED. Em src/config.h, coloque CFG_LIMIAR_LUZ entre essas leituras e CFG_LIMIAR_ESCURO entre a maior leitura ambiente e o limiar alto. Recompile e grave o HEX novo se mudar os limiares. Durante o bloqueio de 5 s, P mantém a última leitura.</p>
+<ol type="1">
+<li>Ao iniciar, verifique os três LEDs de vidas. Pressione o botão em D2 para restaurá-los e parar os motores.</li>
+<li>Envie <code>T</code> para verificar o LED frontal. O Timer1 gera interrupções a cada 1 ms e troca o nível do LED a cada 1.000 interrupções.</li>
+<li>Use <code>P</code> sob a luz ambiente e depois ilumine o LDR com uma lanterna LED. O evento é disparado pela leitura física de A0. A lanterna serve como fonte de luz para o teste. Em <code><a class="el" href="config_8h.html" title="Parâmetros de calibração do chassi e do sensor.">src/config.h</a></code>, ajuste <code>CFG_LIMIAR_LUZ</code> para ficar entre as duas leituras e <code>CFG_LIMIAR_ESCURO</code> abaixo dele, com margem em relação à luz ambiente. O sensor rearma depois de voltar abaixo do limiar baixo e precisa de três leituras altas consecutivas para contar um evento.</li>
+<li>Verifique se <code>F</code> move as duas rodas para frente. Se alguma girar ao contrário, ajuste <code>CFG_INVERTER_MOTOR1</code> ou <code>CFG_INVERTER_MOTOR2</code> em <code><a class="el" href="config_8h.html" title="Parâmetros de calibração do chassi e do sensor.">src/config.h</a></code>. Os enables D5 e D6 usam PWM de hardware do Timer0, a cerca de 977 Hz.</li>
+<li>Ilumine o LDR brevemente e verifique se um LED de vida apaga e os motores param. O software suspende as leituras do ADC por 5 s. Em seguida, comanda o giro. Se ainda houver vidas, volta a ler o sensor a partir do início do giro. Após o giro do terceiro acerto, fica parado até a restauração pelo botão.</li>
+<li>Para aproximar o giro de 180°, marque a orientação inicial no piso, provoque um evento iluminando o LDR com a lanterna e ajuste <code>CFG_GIRO_MS</code> após observar o ângulo. O projeto não mostra encoders. O giro é estimado pelo tempo e varia com bateria, piso e aderência das rodas.</li>
+</ol>
+<p>O edital pede parada de 5 s e giro em cada acerto. A sequência adotada é parar por 5 s e girar em cada acerto, inclusive no terceiro. Durante a espera e o giro finais, o firmware bloqueia novos acertos e comandos de movimento. O comando de parada <code>S</code> também interrompe o giro final.</p>
+<h1><a class="anchor" id="autotoc_md6"></a>
+Doxygen e entrega</h1>
+<p>Execute <code>doxygen Doxyfile</code> na pasta deste README para gerar a documentação. Abra <code>docs/html/index.html</code> no navegador. Para a entrega exigida no edital, versionem <code><a class="el" href="README_8md.html">README.md</a></code>, <code>Doxyfile</code>, <code>Makefile</code> e <code>src/</code> no repositório GitHub do grupo. Os arquivos desta entrega incluem o código e os comentários para Doxygen. A publicação no GitHub fica com o grupo.</p>
+<h1><a class="anchor" id="autotoc_md7"></a>
+Verificação desta versão</h1>
+<p>O código C compilou com avr-gcc 14.2 para o ATmega328P. O binário usou 1.976 bytes de flash e 47 bytes de SRAM para dados estáticos. O ZIP inclui a documentação HTML gerada pelo Doxygen. A gravação e os testes físicos ainda precisam ser feitos no Uno, incluindo a recepção Bluetooth com o módulo e o aplicativo do grupo. </p>
+</div></div><!-- PageDoc -->
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Gerado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

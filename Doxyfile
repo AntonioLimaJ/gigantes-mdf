@@ -1,0 +1,12 @@
+PROJECT_NAME           = "Gigantes de MDF"
+OUTPUT_DIRECTORY       = docs
+OUTPUT_LANGUAGE        = Brazilian
+INPUT                  = README.md src
+USE_MDFILE_AS_MAINPAGE = README.md
+FILE_PATTERNS          = *.md *.c *.h
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+QUIET                  = YES
