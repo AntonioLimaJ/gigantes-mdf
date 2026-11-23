@@ -1,16 +1,7 @@
 # Gigantes de MDF · Arduino Uno R3
 
-Firmware em C11 para o ATmega328P de 16 MHz. O arquivo `src/main.c`
-tem o próprio `main()` e acessa diretamente os registradores do AVR.
-Usa os cabeçalhos da avr-libc, sem o núcleo Arduino. Confirme com o
-professor como a regra de bibliotecas do edital se aplica aos cabeçalhos
-do compilador.
-
-Esta versão usa um LED comum na frente, comandado pelo pino D13. Com o Arduino desligado, ligue D13 a um resistor de 330 Ω, o resistor ao ânodo do LED (perna longa) e o cátodo (perna curta) ao GND. O LED integrado acompanha o LED externo. Esta montagem usa iluminação de demonstração. Confirme com o professor se ela é aceita para a entrega.
-
-## Emissor laser previsto no edital
-
-O edital prevê um emissor laser com acionamento temporizado, com 1 segundo ligado e 1 segundo desligado. No aplicativo, o comando correspondente é **Atirar**. O ZIP implementa a temporização na saída frontal de demonstração.
+Projeto que utiliza um emissor a laser 300mW, um LDR, 2 pilhas de 12800 mAH e um sensor HC-05 para o controle, que é feito por um aplicativo de celular.
+Funciona como um carrinho de controle remoto que atira e recebe laser, em uma espécie de laser tag.
 
 ## Compile e grave o Uno R3 pela USB
 
