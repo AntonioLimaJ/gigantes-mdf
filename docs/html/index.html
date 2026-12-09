@@ -99,8 +99,9 @@ O que o firmware faz (requisitos do edital)</h1>
 <h2><a class="anchor" id="autotoc_md2"></a>
 Sequência de um acerto</h2>
 <div class="fragment"><div class="line">acerto ─► apaga 1 LED ─► gira 180° (CFG_GIRO_MS) ─► parado ─► 5 s após o acerto: motores e receptor reativados</div>
-<div class="line">          receptor e comandos de movimento desativados durante todo o intervalo</div>
-</div><!-- fragment --><p>Com 0 vidas, o robô fica <b>eliminado</b>: não anda nem lê o receptor até alguém apertar o botão de reinício. O laser continua obedecendo o botão Atirar.</p>
+<div class="line">          receptor e TODOS os comandos do Bluetooth desativados durante todo o intervalo</div>
+</div><!-- fragment --><p>Durante o giro e a espera, o firmware descarta tudo o que chega pelo Bluetooth, inclusive <code>S</code> e <code>T</code>. Assim nenhum botão do app interrompe ou altera o giro, e nenhum comando fica guardado para executar depois. O laser continua no estado em que estava.</p>
+<p>Com 0 vidas, o robô fica <b>eliminado</b> e totalmente inativo: o laser apaga e os motores, o receptor e os comandos ficam desativados até alguém apertar o botão de reinício.</p>
 <h1><a class="anchor" id="autotoc_md3"></a>
 Mapa de periféricos</h1>
 <table class="markdownTable">

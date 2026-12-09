@@ -25,11 +25,17 @@ O código está em C puro para o **ATmega328P**, só com registradores do AVR
 
 ```
 acerto ─► apaga 1 LED ─► gira 180° (CFG_GIRO_MS) ─► parado ─► 5 s após o acerto: motores e receptor reativados
-          receptor e comandos de movimento desativados durante todo o intervalo
+          receptor e TODOS os comandos do Bluetooth desativados durante todo o intervalo
 ```
 
-Com 0 vidas, o robô fica **eliminado**: não anda nem lê o receptor até alguém
-apertar o botão de reinício. O laser continua obedecendo o botão Atirar.
+Durante o giro e a espera, o firmware descarta tudo o que chega pelo Bluetooth,
+inclusive `S` e `T`. Assim nenhum botão do app interrompe ou altera o giro, e
+nenhum comando fica guardado para executar depois. O laser continua no estado
+em que estava.
+
+Com 0 vidas, o robô fica **eliminado** e totalmente inativo: o laser apaga e
+os motores, o receptor e os comandos ficam desativados até alguém apertar o
+botão de reinício.
 
 ## Mapa de periféricos
 

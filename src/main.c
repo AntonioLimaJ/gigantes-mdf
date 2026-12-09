@@ -26,7 +26,7 @@ typedef enum {
   PRONTO,     ///< Aceita comandos e lê o receptor.
   GIRANDO,    ///< Atingido: girando 180°. Receptor desativado.
   BLOQUEADO,  ///< Atingido: parado até completar 5 s. Receptor desativado.
-  ELIMINADO   ///< Sem vidas: parado até o botão de reinício.
+  ELIMINADO   ///< Sem vidas: motores, laser, receptor e comandos desativados até o botão.
 } Estado;
 
 /** @brief Sentido de movimento dos motores. */
@@ -162,7 +162,7 @@ static void atualizarAcerto(uint32_t agora) {
     estado = BLOQUEADO;
   } else if (estado == BLOQUEADO &&
              passou(agora, instanteAcerto, CFG_BLOQUEIO_MS)) {
-    estado = vidas ? PRONTO : ELIMINADO;  // Reativa motores e receptor.
+    estado = vidas ? PRONTO : ELIMINADO;  // Reativa motores, receptor e comandos.
   }
 }
 
@@ -189,21 +189,26 @@ static void atualizarReceptor(uint32_t agora) {
   leiturasAltas = 0;
   --vidas;
   mostrarVidas();
+  if (vidas == 0) {
+    controlarLaser(false);  // Eliminado: robô totalmente inativo.
+  }
   instanteAcerto = agora;
   estado = GIRANDO;
   aplicarMovimento(DIREITA, CFG_PWM_GIRO);
 }
 
-/** @brief Executa um comando recebido do RoboRemo. */
+/** @brief Executa um comando recebido do RoboRemo.
+ *
+ *  Só aceita comandos no estado PRONTO. Durante o giro, a espera de 5 s e a
+ *  eliminação, todo byte recebido é descartado. Assim nada interrompe a
+ *  sequência e nada fica guardado para executar quando ela terminar.
+ */
 static void interpretarComando(char comando) {
-  if (comando == 'T') {
-    controlarLaser(!laserLigado);
+  if (estado != PRONTO) {
     return;
   }
-  if (estado != PRONTO) {
-    return;  // Motores desativados após acerto ou eliminação.
-  }
   switch (comando) {
+    case 'T': controlarLaser(!laserLigado); break;
     case 'F': aplicarMovimento(FRENTE, CFG_PWM_MOVIMENTO); break;
     case 'B': aplicarMovimento(RE, CFG_PWM_MOVIMENTO); break;
     case 'L': aplicarMovimento(ESQUERDA, CFG_PWM_MOVIMENTO); break;

@@ -259,7 +259,7 @@ Variáveis</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934" name="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934"></a>BLOQUEADO&#160;</td><td class="fielddoc"><p>Atingido: parado até completar 5 s. Receptor desativado. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7" name="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7"></a>ELIMINADO&#160;</td><td class="fielddoc"><p>Sem vidas: parado até o botão de reinício. </p>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7" name="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7"></a>ELIMINADO&#160;</td><td class="fielddoc"><p>Sem vidas: motores, laser, receptor e comandos desativados até o botão. </p>
 </td></tr>
 </table>
 
@@ -494,6 +494,7 @@ Variáveis</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Executa um comando recebido do RoboRemo. </p>
+<p>Só aceita comandos no estado PRONTO. Durante o giro, a espera de 5 s e a eliminação, todo byte recebido é descartado. Assim nada interrompe a sequência e nada fica guardado para executar quando ela terminar. </p>
 
 </div>
 </div>
