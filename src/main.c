@@ -133,6 +133,7 @@ static void reiniciarVidas(void) {
   aplicarMovimento(PARAR, 0);
   vidas = 3;
   mostrarVidas();
+  controlarLaser(true);  // O reinício também religa o laser.
   estado = PRONTO;
   sensorArmado = false;
   leiturasAltas = 0;
@@ -163,6 +164,9 @@ static void atualizarAcerto(uint32_t agora) {
   } else if (estado == BLOQUEADO &&
              passou(agora, instanteAcerto, CFG_BLOQUEIO_MS)) {
     estado = vidas ? PRONTO : ELIMINADO;  // Reativa motores, receptor e comandos.
+    if (vidas) {
+      controlarLaser(true);  // Laser volta junto, depois dos 5 s.
+    }
   }
 }
 
@@ -189,6 +193,7 @@ static void atualizarReceptor(uint32_t agora) {
   leiturasAltas = 0;
   --vidas;
   mostrarVidas();
+  controlarLaser(false);  // Sem laser no giro e nos 5 s; sem vidas, fica apagado.
   instanteAcerto = agora;
   estado = GIRANDO;
   aplicarMovimento(DIREITA, CFG_PWM_GIRO);

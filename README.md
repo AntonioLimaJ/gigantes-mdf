@@ -13,7 +13,7 @@ O código está em C puro para o **ATmega328P**, só com registradores do AVR
 | Requisito do edital | Como foi feito |
 | --- | --- |
 | Motores controlados pelo periférico PWM | Timer0 em Fast PWM nos enables do L293D (D5 = OC0B, D6 = OC0A) |
-| Laser controlado por timer, 1 s ligado e 1 s desligado | Timer1 em modo CTC alterna o pino OC1A (D9) por hardware a cada 1 s. O laser fica sempre ativo desde que o robô é ligado |
+| Laser controlado por timer, 1 s ligado e 1 s desligado | Timer1 em modo CTC alterna o pino OC1A (D9) por hardware a cada 1 s. O laser fica sempre ativo, sem botão. Apaga no giro, nos 5 s e sem vidas, e o reinício o religa |
 | 3 LEDs de vida, cada um em um GPIO, começando acesos | A1, A2 e A3. Cada acerto apaga um. Os 3 apagados indicam eliminação |
 | Botão para reiniciar as vidas (de preferência por interrupção) | Botão em D2 pela interrupção externa INT0 |
 | Ao detectar o laser: desativar motores e receptor e reativar após 5 s | Os motores param para comandos e o ADC deixa de ler o LDR por 5 s |
@@ -29,13 +29,13 @@ acerto ─► apaga 1 LED ─► gira 180° (CFG_GIRO_MS) ─► parado ─► 5
 ```
 
 Durante o giro e a espera, o firmware descarta tudo o que chega pelo Bluetooth,
-inclusive `S` e `T`. Assim nenhum botão do app interrompe ou altera o giro, e
-nenhum comando fica guardado para executar depois. O laser continua no estado
-em que estava.
+inclusive `S`. Assim nenhum botão do app interrompe ou altera o giro, e
+nenhum comando fica guardado para executar depois. O laser também fica apagado
+no giro e nos 5 s e volta a piscar quando o robô é reativado.
 
-Com 0 vidas, o robô fica **eliminado** e inativo: os motores,
+Com 0 vidas, o robô fica **eliminado** e inativo: o laser apaga e os motores,
 o receptor e os comandos ficam desativados até alguém apertar o
-botão de reinício.
+botão de reinício, que também religa o laser.
 
 ## Mapa de periféricos
 
@@ -159,7 +159,8 @@ make upload PORT=/dev/ttyACM1   # para escolher a porta
 4. Saia com **menu → don't edit ui**. Para guardar a tela, use **menu → interface → save**.
 
 O robô anda enquanto o botão está pressionado e para ao soltar. O laser
-não tem botão: fica sempre piscando, 1 s aceso e 1 s apagado, desde que o robô é ligado.
+não tem botão: pisca 1 s aceso e 1 s apagado desde que o robô é ligado, apaga durante
+o giro e os 5 s depois de um acerto e também quando as vidas acabam. O botão de reinício o religa.
 O RoboRemo manda uma quebra de linha depois de cada comando, e o firmware a ignora.
 
 ## Teste e calibração
