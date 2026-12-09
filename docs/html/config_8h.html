@@ -73,13 +73,11 @@ $(function() {
 </div>
 </div><!-- top -->
 <div class="header">
-  <div class="summary">
-<a href="#define-members">Definições e Macros</a>  </div>
   <div class="headertitle"><div class="title">Referência do Arquivo config.h</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Parâmetros de calibração do chassi e do sensor.  
+<p>Parâmetros de calibração do Gigante de MDF.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -87,7 +85,7 @@ Gráfico de dependência de inclusões para config.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="config_8h__incl.png" border="0" usemap="#asrc_2config_8h" alt=""/></div>
 <map name="asrc_2config_8h" id="asrc_2config_8h">
-<area shape="rect" title="Parâmetros de calibração do chassi e do sensor." alt="" coords="5,5,101,31"/>
+<area shape="rect" title="Parâmetros de calibração do Gigante de MDF." alt="" coords="5,5,101,31"/>
 <area shape="rect" title=" " alt="" coords="18,79,89,104"/>
 <area shape="poly" title=" " alt="" coords="56,31,56,65,51,65,51,31"/>
 </map>
@@ -97,8 +95,8 @@ Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com
 <div class="dyncontent">
 <div class="center"><img src="config_8h__dep__incl.png" border="0" usemap="#asrc_2config_8hdep" alt=""/></div>
 <map name="asrc_2config_8hdep" id="asrc_2config_8hdep">
-<area shape="rect" title="Parâmetros de calibração do chassi e do sensor." alt="" coords="5,5,101,31"/>
-<area shape="rect" href="main_8c.html" title="Firmware de bancada com acesso direto aos periféricos AVR." alt="" coords="9,79,98,104"/>
+<area shape="rect" title="Parâmetros de calibração do Gigante de MDF." alt="" coords="5,5,101,31"/>
+<area shape="rect" href="main_8c.html" title="Firmware do Gigante de MDF para ATmega328P (Arduino Uno R3, 16 MHz)." alt="" coords="9,79,98,104"/>
 <area shape="poly" title=" " alt="" coords="56,44,56,79,51,79,51,44"/>
 </map>
 </div>
@@ -107,42 +105,49 @@ Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Definições e Macros</h2></td></tr>
+<tr><td colspan="2"><div class="groupHeader">Motores (PWM do Timer0, escala de 0 a 255)</div></td></tr>
 <tr class="memitem:acc51228c9fe986faf91ad880c09ac6c8" id="r_acc51228c9fe986faf91ad880c09ac6c8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#acc51228c9fe986faf91ad880c09ac6c8">CFG_PWM_MOVIMENTO</a>&#160;&#160;&#160;155</td></tr>
-<tr class="memdesc:acc51228c9fe986faf91ad880c09ac6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escala de 0 a 255.  <br /></td></tr>
+<tr class="memdesc:acc51228c9fe986faf91ad880c09ac6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidade nos comandos F, B, L e R.  <br /></td></tr>
 <tr class="separator:acc51228c9fe986faf91ad880c09ac6c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a445fc6551b7a2a7bd218193168c0736a" id="r_a445fc6551b7a2a7bd218193168c0736a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a445fc6551b7a2a7bd218193168c0736a">CFG_PWM_GIRO</a>&#160;&#160;&#160;150</td></tr>
-<tr class="memdesc:a445fc6551b7a2a7bd218193168c0736a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escala de 0 a 255.  <br /></td></tr>
+<tr class="memdesc:a445fc6551b7a2a7bd218193168c0736a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocidade do giro de 180° após um acerto.  <br /></td></tr>
 <tr class="separator:a445fc6551b7a2a7bd218193168c0736a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13eb7a5158220b9b6202b4c6eac46cc5" id="r_a13eb7a5158220b9b6202b4c6eac46cc5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a13eb7a5158220b9b6202b4c6eac46cc5">CFG_INVERTER_MOTOR1</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:a13eb7a5158220b9b6202b4c6eac46cc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use 1 se o Motor1 girar ao contrário em F.  <br /></td></tr>
 <tr class="separator:a13eb7a5158220b9b6202b4c6eac46cc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a623173ee3303fbb44f35d569a1e78a76" id="r_a623173ee3303fbb44f35d569a1e78a76"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a623173ee3303fbb44f35d569a1e78a76">CFG_INVERTER_MOTOR2</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a623173ee3303fbb44f35d569a1e78a76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use 1 se o Motor2 girar ao contrário em F.  <br /></td></tr>
 <tr class="separator:a623173ee3303fbb44f35d569a1e78a76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Tempos</div></td></tr>
 <tr class="memitem:ad5b1533ab566834e3c00bb3b49f45670" id="r_ad5b1533ab566834e3c00bb3b49f45670"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#ad5b1533ab566834e3c00bb3b49f45670">CFG_GIRO_MS</a>&#160;&#160;&#160;650</td></tr>
-<tr class="memdesc:ad5b1533ab566834e3c00bb3b49f45670"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimativa inicial. Medir no piso.  <br /></td></tr>
+<tr class="memdesc:ad5b1533ab566834e3c00bb3b49f45670"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duração do giro de 180°. Medir no piso.  <br /></td></tr>
 <tr class="separator:ad5b1533ab566834e3c00bb3b49f45670"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ae9aec4864f0635166461a893157691" id="r_a3ae9aec4864f0635166461a893157691"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a3ae9aec4864f0635166461a893157691">CFG_COMANDO_MS</a>&#160;&#160;&#160;700</td></tr>
-<tr class="memdesc:a3ae9aec4864f0635166461a893157691"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prazo para renovar um comando manual.  <br /></td></tr>
-<tr class="separator:a3ae9aec4864f0635166461a893157691"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad566c946d9d8dd2dd1c0825978ce8728" id="r_ad566c946d9d8dd2dd1c0825978ce8728"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#ad566c946d9d8dd2dd1c0825978ce8728">CFG_BLOQUEIO_MS</a>&#160;&#160;&#160;5000</td></tr>
+<tr class="memdesc:ad566c946d9d8dd2dd1c0825978ce8728"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motores e receptor desativados após um acerto.  <br /></td></tr>
 <tr class="separator:ad566c946d9d8dd2dd1c0825978ce8728"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a53ed5daaed26989c78f6d01793babbee" id="r_a53ed5daaed26989c78f6d01793babbee"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a53ed5daaed26989c78f6d01793babbee">CFG_FASE_LED_MS</a>&#160;&#160;&#160;1000</td></tr>
-<tr class="separator:a53ed5daaed26989c78f6d01793babbee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb1ca353b58cbc89b1b38b031d356c4e" id="r_aeb1ca353b58cbc89b1b38b031d356c4e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#aeb1ca353b58cbc89b1b38b031d356c4e">CFG_LASER_MS</a>&#160;&#160;&#160;1000</td></tr>
+<tr class="memdesc:aeb1ca353b58cbc89b1b38b031d356c4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Laser: 1 s ligado e 1 s desligado.  <br /></td></tr>
+<tr class="separator:aeb1ca353b58cbc89b1b38b031d356c4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a047da10a85542a25caf72481ee545843" id="r_a047da10a85542a25caf72481ee545843"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a047da10a85542a25caf72481ee545843">CFG_LEITURA_MS</a>&#160;&#160;&#160;10</td></tr>
+<tr class="memdesc:a047da10a85542a25caf72481ee545843"><td class="mdescLeft">&#160;</td><td class="mdescRight">Intervalo entre leituras do LDR.  <br /></td></tr>
 <tr class="separator:a047da10a85542a25caf72481ee545843"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa20fe8750ed7cf5a0f785df45da83e4e" id="r_aa20fe8750ed7cf5a0f785df45da83e4e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#aa20fe8750ed7cf5a0f785df45da83e4e">CFG_DEBOUNCE_MS</a>&#160;&#160;&#160;35</td></tr>
+<tr class="memdesc:aa20fe8750ed7cf5a0f785df45da83e4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtro do botão de reinício das vidas.  <br /></td></tr>
+<tr class="separator:aa20fe8750ed7cf5a0f785df45da83e4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Receptor (LDR em A0, ADC de 0 a 1023)</div></td></tr>
 <tr class="memitem:ac4348b18f6599d839c1ce9a78826b8d6" id="r_ac4348b18f6599d839c1ce9a78826b8d6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#ac4348b18f6599d839c1ce9a78826b8d6">CFG_LIMIAR_LUZ</a>&#160;&#160;&#160;750</td></tr>
-<tr class="memdesc:ac4348b18f6599d839c1ce9a78826b8d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">ADC de 0 a 1023 para detectar luz.  <br /></td></tr>
+<tr class="memdesc:ac4348b18f6599d839c1ce9a78826b8d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acima disto conta como laser.  <br /></td></tr>
 <tr class="separator:ac4348b18f6599d839c1ce9a78826b8d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0d0c8e729b26471b52a0d793b22ad88b" id="r_a0d0c8e729b26471b52a0d793b22ad88b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a0d0c8e729b26471b52a0d793b22ad88b">CFG_LIMIAR_ESCURO</a>&#160;&#160;&#160;650</td></tr>
-<tr class="memdesc:a0d0c8e729b26471b52a0d793b22ad88b"><td class="mdescLeft">&#160;</td><td class="mdescRight">ADC para rearmar o sensor.  <br /></td></tr>
+<tr class="memdesc:a0d0c8e729b26471b52a0d793b22ad88b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abaixo disto o receptor rearma.  <br /></td></tr>
 <tr class="separator:a0d0c8e729b26471b52a0d793b22ad88b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a54fd1fdbff5d241996aa828cfc0ebbad" id="r_a54fd1fdbff5d241996aa828cfc0ebbad"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#a54fd1fdbff5d241996aa828cfc0ebbad">CFG_AMOSTRAS</a>&#160;&#160;&#160;3</td></tr>
-<tr class="memdesc:a54fd1fdbff5d241996aa828cfc0ebbad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leituras altas seguidas para detectar.  <br /></td></tr>
+<tr class="memdesc:a54fd1fdbff5d241996aa828cfc0ebbad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leituras altas seguidas para contar um acerto.  <br /></td></tr>
 <tr class="separator:a54fd1fdbff5d241996aa828cfc0ebbad"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa20fe8750ed7cf5a0f785df45da83e4e" id="r_aa20fe8750ed7cf5a0f785df45da83e4e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="config_8h.html#aa20fe8750ed7cf5a0f785df45da83e4e">CFG_DEBOUNCE_MS</a>&#160;&#160;&#160;35</td></tr>
-<tr class="separator:aa20fe8750ed7cf5a0f785df45da83e4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Parâmetros de calibração do chassi e do sensor. </p>
+<div class="textblock"><p>Parâmetros de calibração do Gigante de MDF. </p>
+<p>Altere apenas estes valores para ajustar o robô ao chassi, às baterias e à luz do local da prova. Depois, compile e grave de novo. </p>
 </div><h2 class="groupheader">Definições e macros</h2>
 <a id="a54fd1fdbff5d241996aa828cfc0ebbad" name="a54fd1fdbff5d241996aa828cfc0ebbad"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a54fd1fdbff5d241996aa828cfc0ebbad">&#9670;&#160;</a></span>CFG_AMOSTRAS</h2>
@@ -156,7 +161,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Leituras altas seguidas para detectar. </p>
+<p>Leituras altas seguidas para contar um acerto. </p>
 
 </div>
 </div>
@@ -172,21 +177,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="a3ae9aec4864f0635166461a893157691" name="a3ae9aec4864f0635166461a893157691"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ae9aec4864f0635166461a893157691">&#9670;&#160;</a></span>CFG_COMANDO_MS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CFG_COMANDO_MS&#160;&#160;&#160;700</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Prazo para renovar um comando manual. </p>
+<p>Motores e receptor desativados após um acerto. </p>
 
 </div>
 </div>
@@ -202,19 +193,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="a53ed5daaed26989c78f6d01793babbee" name="a53ed5daaed26989c78f6d01793babbee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a53ed5daaed26989c78f6d01793babbee">&#9670;&#160;</a></span>CFG_FASE_LED_MS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CFG_FASE_LED_MS&#160;&#160;&#160;1000</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
+<p>Filtro do botão de reinício das vidas. </p>
 
 </div>
 </div>
@@ -230,7 +209,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Estimativa inicial. Medir no piso. </p>
+<p>Duração do giro de 180°. Medir no piso. </p>
 
 </div>
 </div>
@@ -246,6 +225,8 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Use 1 se o Motor1 girar ao contrário em F. </p>
+
 </div>
 </div>
 <a id="a623173ee3303fbb44f35d569a1e78a76" name="a623173ee3303fbb44f35d569a1e78a76"></a>
@@ -259,6 +240,24 @@ Definições e Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Use 1 se o Motor2 girar ao contrário em F. </p>
+
+</div>
+</div>
+<a id="aeb1ca353b58cbc89b1b38b031d356c4e" name="aeb1ca353b58cbc89b1b38b031d356c4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb1ca353b58cbc89b1b38b031d356c4e">&#9670;&#160;</a></span>CFG_LASER_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CFG_LASER_MS&#160;&#160;&#160;1000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Laser: 1 s ligado e 1 s desligado. </p>
 
 </div>
 </div>
@@ -274,6 +273,8 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Intervalo entre leituras do LDR. </p>
+
 </div>
 </div>
 <a id="a0d0c8e729b26471b52a0d793b22ad88b" name="a0d0c8e729b26471b52a0d793b22ad88b"></a>
@@ -288,7 +289,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>ADC para rearmar o sensor. </p>
+<p>Abaixo disto o receptor rearma. </p>
 
 </div>
 </div>
@@ -304,7 +305,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>ADC de 0 a 1023 para detectar luz. </p>
+<p>Acima disto conta como laser. </p>
 
 </div>
 </div>
@@ -320,7 +321,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Escala de 0 a 255. </p>
+<p>Velocidade do giro de 180° após um acerto. </p>
 
 </div>
 </div>
@@ -336,7 +337,7 @@ Definições e Macros</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Escala de 0 a 255. </p>
+<p>Velocidade nos comandos F, B, L e R. </p>
 
 </div>
 </div>

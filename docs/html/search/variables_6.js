@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['movimento_0',['movimento',['../main_8c.html#a962683850ea16320ee5a3848e60f33fc',1,'main.c']]]
+  ['relogioms_0',['relogioMs',['../main_8c.html#ae8d63179023e3a9747841d0c57613b6e',1,'main.c']]]
 ];

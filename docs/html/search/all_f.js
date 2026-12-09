@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['tempoms_0',['tempoMs',['../main_8c.html#a7e613b11c59c252eab8eff648dc02dd3',1,'main.c']]],
-  ['teste_20e_20calibração_1',['Teste e calibração',['../index.html#autotoc_md5',1,'']]]
+  ['saidabt_0',['saidaBt',['../main_8c.html#ae1b0befe1c00ee8ca16f4869df949be9',1,'main.c']]],
+  ['sensorarmado_1',['sensorArmado',['../main_8c.html#a54a933265973a66aa0633f4c16ea52f8',1,'main.c']]],
+  ['sequência_20de_20um_20acerto_2',['Sequência de um acerto',['../index.html#autotoc_md2',1,'']]]
 ];

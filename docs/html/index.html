@@ -72,88 +72,205 @@ $(function() {
   <div class="headertitle"><div class="title">Gigantes de MDF · Arduino Uno R3 </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_README"></a> Firmware em C11 para o ATmega328P de 16 MHz. O arquivo <code><a class="el" href="main_8c.html" title="Firmware de bancada com acesso direto aos periféricos AVR.">src/main.c</a></code> tem o próprio <code><a class="el" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main()</a></code> e acessa diretamente os registradores do AVR. Usa os cabeçalhos da avr-libc, sem o núcleo Arduino. Confirme com o professor como a regra de bibliotecas do edital se aplica aos cabeçalhos do compilador.</p>
-<p>Esta versão usa um LED comum na frente, comandado pelo pino D13. Com o Arduino desligado, ligue D13 a um resistor de 330 Ω, o resistor ao ânodo do LED (perna longa) e o cátodo (perna curta) ao GND. O LED integrado acompanha o LED externo. Esta montagem usa iluminação de demonstração. Confirme com o professor se ela é aceita para a entrega.</p>
+<div class="textblock"><p><a class="anchor" id="md_README"></a> Firmware do robô do trabalho <b>Programação de Hardware 2026 – Gigantes de MDF</b>. O robô é um carrinho de laser tag controlado pelo celular (app <b>RoboRemo</b> pelo Bluetooth HC-05). Ele atira com um laser vermelho e tem um receptor de luz (LDR) que conta os acertos do adversário em 3 LEDs de vida.</p>
+<p>O código está em C puro para o <b>ATmega328P</b>, só com registradores do AVR (avr-libc), sem bibliotecas do Arduino nem shields.</p>
 <h1><a class="anchor" id="autotoc_md1"></a>
-Compile e grave o Uno R3 pela USB</h1>
-<p>Em Debian ou Ubuntu, instale as ferramentas e abra um terminal na pasta que contém o Makefile.</p>
-<div class="fragment"><div class="line">sudo apt install make gcc-avr avr-libc binutils-avr avrdude</div>
-<div class="line">make</div>
-</div><!-- fragment --><p>O Makefile gera <code>build/gigantes_mdf.elf</code> e <code>build/gigantes_mdf.hex</code>. O ZIP também inclui uma cópia já compilada em <code>gigantes_mdf.hex</code>. Use o arquivo em <code>build/</code> para gravar alterações feitas no código.</p>
-<p>Conecte o Uno por USB de dados. Feche o Monitor Serial antes de gravar. Execute o comando a seguir, trocando <code>/dev/ttyACM0</code> pela porta do Uno.</p>
-<div class="fragment"><div class="line">make upload PORT=/dev/ttyACM0</div>
-</div><!-- fragment --><p>No Windows, com o AVRDUDE no PATH, você pode gravar o HEX já compilado pelo PowerShell. Abra a pasta extraída e troque <code>COM3</code> pela porta exibida para o Uno no Gerenciador de Dispositivos.</p>
-<div class="fragment"><div class="line">avrdude -p m328p -c arduino -P COM3 -b 115200 -D -U flash:w:gigantes_mdf.hex:i</div>
-</div><!-- fragment --><p>A gravação usa o bootloader padrão do Uno R3. Depois dela, abra um terminal serial em <b>9600 baud, 8N1</b>. O Monitor Serial do Arduino IDE também pode ser usado apenas como terminal. Envie uma letra maiúscula por vez.</p>
-<h1><a class="anchor" id="autotoc_md2"></a>
-Comandos de bancada</h1>
+O que o firmware faz (requisitos do edital)</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Comando   </th><th class="markdownTableHeadNone">Ação    </th></tr>
+<th class="markdownTableHeadNone">Requisito do edital   </th><th class="markdownTableHeadNone">Como foi feito    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>T</code>   </td><td class="markdownTableBodyNone">Alterna o LED frontal. Um toque inicia a sequência de 1 s aceso e 1 s apagado, em repetição. Outro toque desliga.    </td></tr>
+<td class="markdownTableBodyNone">Motores controlados pelo periférico PWM   </td><td class="markdownTableBodyNone">Timer0 em Fast PWM nos enables do L293D (D5 = OC0B, D6 = OC0A)    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>P</code>   </td><td class="markdownTableBodyNone">Mostra a última leitura válida do LDR em A0, de 0 a 1023. Durante o bloqueio mantém o último valor.    </td></tr>
+<td class="markdownTableBodyNone">Laser controlado por timer, 1 s ligado e 1 s desligado   </td><td class="markdownTableBodyNone">Timer1 em modo CTC alterna o pino OC1A (D9) por hardware a cada 1 s. O botão <b>Atirar</b> liga e desliga a sequência    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>F</code> / <code>B</code>   </td><td class="markdownTableBodyNone">Avança / recua.    </td></tr>
+<td class="markdownTableBodyNone">3 LEDs de vida, cada um em um GPIO, começando acesos   </td><td class="markdownTableBodyNone">A1, A2 e A3. Cada acerto apaga um. Os 3 apagados indicam eliminação    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>L</code> / <code>R</code>   </td><td class="markdownTableBodyNone">Gira à esquerda / direita.    </td></tr>
+<td class="markdownTableBodyNone">Botão para reiniciar as vidas (de preferência por interrupção)   </td><td class="markdownTableBodyNone">Botão em D2 pela interrupção externa INT0    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>S</code>   </td><td class="markdownTableBodyNone">Para o movimento atual, inclusive um giro em andamento.   </td></tr>
+<td class="markdownTableBodyNone">Ao detectar o laser: desativar motores e receptor e reativar após 5 s   </td><td class="markdownTableBodyNone">Os motores param para comandos e o ADC deixa de ler o LDR por 5 s    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A cada acerto: apagar um LED e girar 180° no próprio eixo   </td><td class="markdownTableBodyNone">Logo após o acerto o robô apaga um LED e gira 180°. Depois fica parado até completar os 5 s    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Sem bibliotecas prontas   </td><td class="markdownTableBodyNone">Só <code>avr/io.h</code> e <code>avr/interrupt.h</code> (avr-libc, fornecida pela Microchip)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Documentação com Doxygen   </td><td class="markdownTableBodyNone"><code>doxygen Doxyfile</code> gera <code>docs/html</code>   </td></tr>
 </table>
-<p>O robô inicia parado e os comandos manuais expiram após 700 ms. O teste de movimento pode começar com as rodas suspensas. A USB do Uno continua disponível para diagnóstico e comandos. O aplicativo pode enviar os comandos de movimento e parada pelo Bluetooth.</p>
+<h2><a class="anchor" id="autotoc_md2"></a>
+Sequência de um acerto</h2>
+<div class="fragment"><div class="line">acerto ─► apaga 1 LED ─► gira 180° (CFG_GIRO_MS) ─► parado ─► 5 s após o acerto: motores e receptor reativados</div>
+<div class="line">          receptor e comandos de movimento desativados durante todo o intervalo</div>
+</div><!-- fragment --><p>Com 0 vidas, o robô fica <b>eliminado</b>: não anda nem lê o receptor até alguém apertar o botão de reinício. O laser continua obedecendo o botão Atirar.</p>
 <h1><a class="anchor" id="autotoc_md3"></a>
-Controle pelo celular</h1>
-<p>O conector <code>HC-5</code> no KiCad tem GND no pino 1, 5 V no pino 2, sinal do Uno para o módulo no pino 3 (D11 pelo divisor R1/R2) e sinal do módulo para o Uno no pino 4 (D10). Confira a ordem dos sinais e a tensão de alimentação do seu módulo antes de encaixá-lo. O firmware recebe em D10 por UART em software usando interrupção de mudança de pino e Timer2. D11 fica em nível de repouso e o firmware só recebe comandos pelo Bluetooth. A leitura <code>P</code> está disponível pela USB.</p>
-<ol type="1">
-<li>Use um aplicativo compatível com o perfil do seu módulo. Para um módulo HC-05 em modo de dados, use um aplicativo de terminal ou controle Bluetooth Classic com suporte a SPP.</li>
-<li>Configure o módulo para UART em <b>9600 baud, 8N1</b> no modo de dados. Essa configuração é entre o módulo e o Uno. No celular, pareie e conecte ao módulo pelo aplicativo.</li>
-<li>Configure os botões para enviar caracteres de texto maiúsculos. Use <code>F</code> para frente, <code>B</code> para ré, <code>L</code> para esquerda, <code>R</code> para direita e <code>S</code> para parar.</li>
-<li>Configure o aplicativo para repetir a letra enquanto o botão estiver pressionado (por exemplo, a cada 200 ms) e enviar <code>S</code> ao soltar. Sem renovação, o Uno para o movimento manual após 700 ms. Aplicativos que enviam uma única letra ainda permitem testar movimentos curtos. Configure a repetição para movimento contínuo.</li>
-</ol>
-<h1><a class="anchor" id="autotoc_md4"></a>
-Análise do esquema KiCad</h1>
-<p>Crie um botão <strong>Luz frontal</strong> que envie <code>T</code> uma vez por toque. Desative a repetição nesse botão e deixe a ação ao soltar vazia.</p>
+Mapa de periféricos</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Função   </th><th class="markdownTableHeadNone">Pinos do Uno   </th><th class="markdownTableHeadNone">Evidência no esquema    </th></tr>
+<th class="markdownTableHeadNone">Periférico   </th><th class="markdownTableHeadNone">Uso    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Motor 1   </td><td class="markdownTableBodyNone">D5 PWM, D4 e D3 direção   </td><td class="markdownTableBodyNone">L293D, EN1,2 e entradas 1A/2A    </td></tr>
+<td class="markdownTableBodyNone">Timer0   </td><td class="markdownTableBodyNone">PWM dos motores (~977 Hz) e relógio de milissegundos pelo estouro    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Motor 2   </td><td class="markdownTableBodyNone">D6 PWM, D7 e D8 direção   </td><td class="markdownTableBodyNone">L293D, EN3,4 e entradas 3A/4A    </td></tr>
+<td class="markdownTableBodyNone">Timer1   </td><td class="markdownTableBodyNone">Laser em D9 (OC1A), alternando por hardware a cada 1 s    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Vidas   </td><td class="markdownTableBodyNone">A1, A2, A3   </td><td class="markdownTableBodyNone">Saídas ativas em nível alto, com R4–R6 de 330 Ω no retorno ao GND    </td></tr>
+<td class="markdownTableBodyNone">Timer2   </td><td class="markdownTableBodyNone">UART em software para receber do HC-05 em D10 (9600 8N1)    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Botão de vidas   </td><td class="markdownTableBodyNone">D2 / INT0   </td><td class="markdownTableBodyNone">R3 de 10 kΩ para GND. O botão aplica 5 V ao pressionar    </td></tr>
+<td class="markdownTableBodyNone">ADC0   </td><td class="markdownTableBodyNone">LDR em A0    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">LDR   </td><td class="markdownTableBodyNone">A0 / ADC0   </td><td class="markdownTableBodyNone">LDR entre 5 V e A0. R7 de 10 kΩ para GND e C8 de 100 nF em A0. Mais luz eleva a leitura    </td></tr>
+<td class="markdownTableBodyNone">INT0   </td><td class="markdownTableBodyNone">Botão de reinício das vidas em D2    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Luz frontal   </td><td class="markdownTableBodyNone">D13   </td><td class="markdownTableBodyNone">LED comum com resistor de 330 Ω em série    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">USB serial   </td><td class="markdownTableBodyNone">D0 e D1   </td><td class="markdownTableBodyNone">Sem ligação a periféricos da PCB    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Bluetooth   </td><td class="markdownTableBodyNone">D10 (recepção), D11 (repouso)   </td><td class="markdownTableBodyNone">Conector HC-5, pinos 4 e 3   </td></tr>
+<td class="markdownTableBodyNone">PCINT2   </td><td class="markdownTableBodyNone">Detecta o início de cada byte do Bluetooth em D10   </td></tr>
 </table>
-<p>O L293D tem alimentação lógica de 5 V do Uno e alimentação dos motores na mesma rede VIN que entra no Uno. Confira a tensão e a corrente dos motores com os componentes que o grupo montou. O esquema tem os enables dos motores em nível baixo por resistores de 10 kΩ durante o reset.</p>
-<p>A checagem do KiCad indicou zero pads sem conexão e zero divergências entre PCB e esquemático. Também listou três pontas de trilha pendentes, sete sobreposições de serigrafia e 37 avisos de bibliotecas de footprints indisponíveis neste ambiente. Essas verificações são do projeto digital. A montagem física e as dimensões mecânicas exigem conferência no protótipo.</p>
-<h1><a class="anchor" id="autotoc_md5"></a>
-Teste e calibração</h1>
-<p>Calibre com o LED frontal desligado. No Monitor Serial pelo USB, envie P para medir a maior leitura com luz ambiente e a menor leitura estável com uma lanterna LED. Em src/config.h, coloque CFG_LIMIAR_LUZ entre essas leituras e CFG_LIMIAR_ESCURO entre a maior leitura ambiente e o limiar alto. Recompile e grave o HEX novo se mudar os limiares. Durante o bloqueio de 5 s, P mantém a última leitura.</p>
-<ol type="1">
-<li>Ao iniciar, verifique os três LEDs de vidas. Pressione o botão em D2 para restaurá-los e parar os motores.</li>
-<li>Envie <code>T</code> para verificar o LED frontal. O Timer1 gera interrupções a cada 1 ms e troca o nível do LED a cada 1.000 interrupções.</li>
-<li>Use <code>P</code> sob a luz ambiente e depois ilumine o LDR com uma lanterna LED. O evento é disparado pela leitura física de A0. A lanterna serve como fonte de luz para o teste. Em <code><a class="el" href="config_8h.html" title="Parâmetros de calibração do chassi e do sensor.">src/config.h</a></code>, ajuste <code>CFG_LIMIAR_LUZ</code> para ficar entre as duas leituras e <code>CFG_LIMIAR_ESCURO</code> abaixo dele, com margem em relação à luz ambiente. O sensor rearma depois de voltar abaixo do limiar baixo e precisa de três leituras altas consecutivas para contar um evento.</li>
-<li>Verifique se <code>F</code> move as duas rodas para frente. Se alguma girar ao contrário, ajuste <code>CFG_INVERTER_MOTOR1</code> ou <code>CFG_INVERTER_MOTOR2</code> em <code><a class="el" href="config_8h.html" title="Parâmetros de calibração do chassi e do sensor.">src/config.h</a></code>. Os enables D5 e D6 usam PWM de hardware do Timer0, a cerca de 977 Hz.</li>
-<li>Ilumine o LDR brevemente e verifique se um LED de vida apaga e os motores param. O software suspende as leituras do ADC por 5 s. Em seguida, comanda o giro. Se ainda houver vidas, volta a ler o sensor a partir do início do giro. Após o giro do terceiro acerto, fica parado até a restauração pelo botão.</li>
-<li>Para aproximar o giro de 180°, marque a orientação inicial no piso, provoque um evento iluminando o LDR com a lanterna e ajuste <code>CFG_GIRO_MS</code> após observar o ângulo. O projeto não mostra encoders. O giro é estimado pelo tempo e varia com bateria, piso e aderência das rodas.</li>
-</ol>
-<p>O edital pede parada de 5 s e giro em cada acerto. A sequência adotada é parar por 5 s e girar em cada acerto, inclusive no terceiro. Durante a espera e o giro finais, o firmware bloqueia novos acertos e comandos de movimento. O comando de parada <code>S</code> também interrompe o giro final.</p>
+<p>O HC-05 está em D10/D11 na placa, e não nos pinos da UART de hardware (D0/D1). Por isso, a recepção foi feita em software. Assim, a USB fica livre para gravar sem desconectar o módulo.</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
+Guia de instalação (placa nova, tudo em bornes)</h1>
+<p>Todos os bornes são de 2 vias. O <b>pino 1</b> é o que tem o pad quadrado na placa.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Borne na placa   </th><th class="markdownTableHeadNone">O que ligar   </th><th class="markdownTableHeadNone">Pino 1   </th><th class="markdownTableHeadNone">Pino 2    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Alimentação1</b>   </td><td class="markdownTableBodyNone">Bateria (pack das pilhas)   </td><td class="markdownTableBodyNone"><b>–</b> (GND)   </td><td class="markdownTableBodyNone"><b>+</b>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>ON/OFF1</b>   </td><td class="markdownTableBodyNone">Chave liga/desliga   </td><td class="markdownTableBodyNone">um terminal da chave   </td><td class="markdownTableBodyNone">outro terminal    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Motor1</b>   </td><td class="markdownTableBodyNone">Motor da roda 1   </td><td class="markdownTableBodyNone">fio do motor   </td><td class="markdownTableBodyNone">outro fio do motor    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Motor2</b>   </td><td class="markdownTableBodyNone">Motor da roda 2   </td><td class="markdownTableBodyNone">fio do motor   </td><td class="markdownTableBodyNone">outro fio do motor    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Laser1</b>   </td><td class="markdownTableBodyNone">Módulo/diodo laser vermelho   </td><td class="markdownTableBodyNone"><b>–</b> do laser   </td><td class="markdownTableBodyNone"><b>+</b> do laser (5 V)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>LDR1</b>   </td><td class="markdownTableBodyNone">LDR (receptor com difusor de 20 mm)   </td><td class="markdownTableBodyNone">qualquer perna   </td><td class="markdownTableBodyNone">outra perna    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>LED1</b> (vida 1)   </td><td class="markdownTableBodyNone">LED   </td><td class="markdownTableBodyNone"><b>cátodo (–, perna curta)</b>   </td><td class="markdownTableBodyNone"><b>ânodo (+, perna longa)</b>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>LED2</b> (vida 2)   </td><td class="markdownTableBodyNone">LED   </td><td class="markdownTableBodyNone"><b>ânodo (+, perna longa)</b>   </td><td class="markdownTableBodyNone"><b>cátodo (–, perna curta)</b>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>LED3</b> (vida 3)   </td><td class="markdownTableBodyNone">LED   </td><td class="markdownTableBodyNone"><b>cátodo (–, perna curta)</b>   </td><td class="markdownTableBodyNone"><b>ânodo (+, perna longa)</b>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Reset1</b>   </td><td class="markdownTableBodyNone">Botão de reinício das vidas (NA)   </td><td class="markdownTableBodyNone">um terminal   </td><td class="markdownTableBodyNone">outro terminal   </td></tr>
+</table>
+<blockquote class="doxtable">
+<p>&zwj;⚠️ <b>Atenção aos LEDs:</b> o LED2 tem a polaridade invertida em relação ao LED1 e ao LED3 na placa. Se um LED de vida não acender, inverta os fios dele no borne. </p>
+</blockquote>
+<p><b>Conector HC-5 (módulo Bluetooth HC-05), 4 pinos:</b></p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Pino da placa   </th><th class="markdownTableHeadNone">Pino do HC-05   </th><th class="markdownTableHeadNone">Ligação no Uno    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1   </td><td class="markdownTableBodyNone">GND   </td><td class="markdownTableBodyNone">GND    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone">VCC   </td><td class="markdownTableBodyNone">5 V    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">RXD   </td><td class="markdownTableBodyNone">D11 pelo divisor R1/R2 (5 V → 3,3 V)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">TXD   </td><td class="markdownTableBodyNone">D10   </td></tr>
+</table>
+<p>Os pinos STATE e EN do HC-05 ficam sem ligação.</p>
+<p><b>Arduino Uno:</b> encaixe a placa no Uno (shield próprio). A bateria entra pelo VIN depois da chave ON/OFF e alimenta também o L293D (VCC2 dos motores). O 5 V do Uno alimenta a lógica, o laser, o LDR, o botão e o HC-05.</p>
+<p><b>Montagem mecânica (edital):</b> laser no centro do robô a 100 mm de altura, receptor (LDR com difusor de 20 mm) <b>à direita do laser</b> na mesma altura e LEDs de vida apontados para cima, sem cobrir o LDR. As dimensões máximas são 200 × 200 × 200 mm.</p>
+<h2><a class="anchor" id="autotoc_md5"></a>
+Pino a pino (para conferência)</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Função   </th><th class="markdownTableHeadNone">Pino do Uno   </th><th class="markdownTableHeadNone">Componente    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Motor1 PWM / sentido   </td><td class="markdownTableBodyNone">D5 / D4, D3   </td><td class="markdownTableBodyNone">L293D EN1,2 / 1A, 2A    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Motor2 PWM / sentido   </td><td class="markdownTableBodyNone">D6 / D7, D8   </td><td class="markdownTableBodyNone">L293D EN3,4 / 3A, 4A    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Laser   </td><td class="markdownTableBodyNone">D9   </td><td class="markdownTableBodyNone">R8 1 kΩ → base do BC337 (R9 10 kΩ para GND)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">LDR   </td><td class="markdownTableBodyNone">A0   </td><td class="markdownTableBodyNone">R7 10 kΩ para GND e C8 100 nF    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Vidas   </td><td class="markdownTableBodyNone">A1, A2, A3   </td><td class="markdownTableBodyNone">R4, R5, R6 330 Ω para GND    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Botão de vidas   </td><td class="markdownTableBodyNone">D2 (INT0)   </td><td class="markdownTableBodyNone">R3 10 kΩ para GND, o botão leva 5 V    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">HC-05 TX → Uno   </td><td class="markdownTableBodyNone">D10   </td><td class="markdownTableBodyNone">—    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Uno → HC-05 RX   </td><td class="markdownTableBodyNone">D11   </td><td class="markdownTableBodyNone">divisor R1 1 kΩ / R2 2 kΩ   </td></tr>
+</table>
 <h1><a class="anchor" id="autotoc_md6"></a>
-Doxygen e entrega</h1>
-<p>Execute <code>doxygen Doxyfile</code> na pasta deste README para gerar a documentação. Abra <code>docs/html/index.html</code> no navegador. Para a entrega exigida no edital, versionem <code><a class="el" href="README_8md.html">README.md</a></code>, <code>Doxyfile</code>, <code>Makefile</code> e <code>src/</code> no repositório GitHub do grupo. Os arquivos desta entrega incluem o código e os comentários para Doxygen. A publicação no GitHub fica com o grupo.</p>
-<h1><a class="anchor" id="autotoc_md7"></a>
-Verificação desta versão</h1>
-<p>O código C compilou com avr-gcc 14.2 para o ATmega328P. O binário usou 1.976 bytes de flash e 47 bytes de SRAM para dados estáticos. O ZIP inclui a documentação HTML gerada pelo Doxygen. A gravação e os testes físicos ainda precisam ser feitos no Uno, incluindo a recepção Bluetooth com o módulo e o aplicativo do grupo. </p>
+Gravar o firmware no Uno</h1>
+<h2><a class="anchor" id="autotoc_md7"></a>
+Windows (dois cliques)</h2>
+<ol type="1">
+<li>Instale o <b>Arduino IDE</b> (<a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a>), abra-o uma vez e selecione a placa <b>Arduino Uno</b>. O script usa o compilador e o avrdude que vêm com ele.</li>
+<li>Baixe este repositório (<b>Code → Download ZIP</b>) e extraia.</li>
+<li>Ligue o Uno na USB com um cabo <b>de dados</b>.</li>
+<li>Dê dois cliques em **<code>gravar.bat</code>**.</li>
+</ol>
+<p>O script acha a porta do Uno sozinho (Arduino original, CH340, FTDI ou CP210x) e ignora as portas Bluetooth. Depois compila o <code>src/</code> e grava. Se houver mais de uma porta possível, ele mostra uma lista para você escolher.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Comando   </th><th class="markdownTableHeadNone">Para quê    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>gravar.bat</code>   </td><td class="markdownTableBodyNone">Compila e grava    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>gravar.bat -Portas</code>   </td><td class="markdownTableBodyNone">Só mostra as portas COM e qual parece ser o Uno    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>gravar.bat -Porta COM5</code>   </td><td class="markdownTableBodyNone">Grava numa porta específica   </td></tr>
+</table>
+<p>Sem o compilador, o script grava o <code>gigantes_mdf.hex</code> que já vem compilado no repositório.</p>
+<h2><a class="anchor" id="autotoc_md8"></a>
+Linux / macOS</h2>
+<div class="fragment"><div class="line">sudo apt install make gcc-avr avr-libc binutils-avr avrdude   # Debian/Ubuntu</div>
+<div class="line">make upload                 # acha /dev/ttyACM*, /dev/ttyUSB* ou /dev/cu.usb*</div>
+<div class="line">make upload PORT=/dev/ttyACM1   # para escolher a porta</div>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md9"></a>
+Configurar o RoboRemo (celular)</h1>
+<ol type="1">
+<li><b>Parear o HC-05:</b> ligue o robô (o LED do HC-05 pisca rápido). No Android, vá em <em>Configurações → Bluetooth</em>, pareie com <b>HC-05</b> e use o PIN <b>1234</b> (ou <b>0000</b>). O módulo já vem de fábrica em 9600 baud, que é o valor que o firmware usa.</li>
+<li><b>Conectar:</b> no RoboRemo, toque em <b>menu → connect → Bluetooth (RFCOMM)</b> e escolha o HC-05. O LED do módulo passa a piscar devagar.</li>
+<li><b>Montar a tela:</b> toque em <b>menu → edit ui</b>. Toque em um espaço vazio, escolha <b>button</b> e crie os botões da tabela. Em cada botão, toque nele e use <b>set press action</b> e <b>set release action</b>.</li>
+</ol>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Botão   </th><th class="markdownTableHeadNone">press action   </th><th class="markdownTableHeadNone">release action    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Frente   </td><td class="markdownTableBodyNone"><code>F</code>   </td><td class="markdownTableBodyNone"><code>S</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Ré   </td><td class="markdownTableBodyNone"><code>B</code>   </td><td class="markdownTableBodyNone"><code>S</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Esquerda   </td><td class="markdownTableBodyNone"><code>L</code>   </td><td class="markdownTableBodyNone"><code>S</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Direita   </td><td class="markdownTableBodyNone"><code>R</code>   </td><td class="markdownTableBodyNone"><code>S</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Parar   </td><td class="markdownTableBodyNone"><code>S</code>   </td><td class="markdownTableBodyNone">*(vazio)*    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Atirar   </td><td class="markdownTableBodyNone"><code>T</code>   </td><td class="markdownTableBodyNone">*(vazio)*   </td></tr>
+</table>
+<ol type="1">
+<li>Saia com <b>menu → don't edit ui</b>. Para guardar a tela, use <b>menu → interface → save</b>.</li>
+</ol>
+<p>O robô anda enquanto o botão está pressionado e para ao soltar. <b>Atirar</b> liga a sequência do laser (1 s aceso, 1 s apagado) e um segundo toque a desliga. O RoboRemo manda uma quebra de linha depois de cada comando, e o firmware a ignora.</p>
+<h1><a class="anchor" id="autotoc_md10"></a>
+Teste e calibração</h1>
+<p>Todos os ajustes ficam em <a href="src/config.h"><code>src/config.h</code></a>. Depois de mudar um valor, rode <code>gravar.bat</code> de novo.</p>
+<ol type="1">
+<li><b>Vidas:</b> ao ligar, os 3 LEDs acendem. O botão Reset1 restaura as 3 vidas a qualquer momento.</li>
+<li><b>Sentido das rodas:</b> com as rodas suspensas, segure <b>Frente</b>. Se uma roda girar ao contrário, troque <code>CFG_INVERTER_MOTOR1</code> ou <code>CFG_INVERTER_MOTOR2</code>. Outra opção é inverter os fios do motor no borne.</li>
+<li><b>Laser:</b> toque em <b>Atirar</b>. O laser deve piscar 1 s aceso e 1 s apagado até o próximo toque.</li>
+<li><b>Receptor:</b> acerte o LDR com o laser. Um LED de vida apaga, o robô gira e fica parado até completar 5 s. Se ele não detectar o laser, abaixe <code>CFG_LIMIAR_LUZ</code>. Se disparar sozinho com a luz ambiente, aumente o limiar. <code>CFG_LIMIAR_ESCURO</code> precisa ficar abaixo de <code>CFG_LIMIAR_LUZ</code>.</li>
+<li><b>Giro de 180°:</b> marque a posição no chão, provoque um acerto e ajuste <code>CFG_GIRO_MS</code> até o giro chegar a meia volta. Sem encoders, o giro é medido por tempo e muda com a bateria e o piso.</li>
+</ol>
+<h1><a class="anchor" id="autotoc_md11"></a>
+Estrutura do repositório</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Caminho   </th><th class="markdownTableHeadNone">Conteúdo    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code><a class="el" href="main_8c.html" title="Firmware do Gigante de MDF para ATmega328P (Arduino Uno R3, 16 MHz).">src/main.c</a></code>   </td><td class="markdownTableBodyNone">Firmware    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code><a class="el" href="config_8h.html" title="Parâmetros de calibração do Gigante de MDF.">src/config.h</a></code>   </td><td class="markdownTableBodyNone">Ajustes de calibração    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>gravar.bat</code>, <code>gravar.ps1</code>   </td><td class="markdownTableBodyNone">Compilar e gravar no Windows com detecção de porta    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>Makefile</code>   </td><td class="markdownTableBodyNone">Compilar e gravar no Linux/macOS    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>gigantes_mdf.hex</code>   </td><td class="markdownTableBodyNone">Firmware já compilado    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>Doxyfile</code>, <code>docs/html/</code>   </td><td class="markdownTableBodyNone">Documentação Doxygen (abra <code>docs/html/index.html</code>)   </td></tr>
+</table>
+<p>Para regerar a documentação: <code>doxygen Doxyfile</code>. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->

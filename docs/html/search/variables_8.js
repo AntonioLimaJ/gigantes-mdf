@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['relogioms_0',['relogioMs',['../main_8c.html#ae8d63179023e3a9747841d0c57613b6e',1,'main.c']]]
+  ['ultimaleitura_0',['ultimaLeitura',['../main_8c.html#acfd710104e00fbffbdd7111bd197a896',1,'main.c']]]
 ];

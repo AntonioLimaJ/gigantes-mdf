@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['ultimaleitura_0',['ultimaLeitura',['../main_8c.html#acfd710104e00fbffbdd7111bd197a896',1,'main.c']]],
-  ['ultimocomando_1',['ultimoComando',['../main_8c.html#a29c4fbddeab04127238b117d7d20272b',1,'main.c']]],
-  ['uno_20r3_2',['Gigantes de MDF · Arduino Uno R3',['../index.html',1,'']]],
-  ['uno_20r3_20pela_20usb_3',['Compile e grave o Uno R3 pela USB',['../index.html#autotoc_md1',1,'']]],
-  ['usb_4',['Compile e grave o Uno R3 pela USB',['../index.html#autotoc_md1',1,'']]]
+  ['tempoms_0',['tempoMs',['../main_8c.html#a7e613b11c59c252eab8eff648dc02dd3',1,'main.c']]],
+  ['teste_20e_20calibração_1',['Teste e calibração',['../index.html#autotoc_md10',1,'']]],
+  ['tudo_20em_20bornes_2',['Guia de instalação (placa nova, tudo em bornes)',['../index.html#autotoc_md4',1,'']]]
 ];

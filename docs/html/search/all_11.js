@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['valoradc_0',['valorAdc',['../main_8c.html#af13658947c98e8335378a938ea2de34f',1,'main.c']]],
-  ['verificação_20desta_20versão_1',['Verificação desta versão',['../index.html#autotoc_md7',1,'']]],
-  ['versão_2',['Verificação desta versão',['../index.html#autotoc_md7',1,'']]],
-  ['vidas_3',['vidas',['../main_8c.html#a95481bcece7922e619e51af5e454d41d',1,'main.c']]]
+  ['ultimaleitura_0',['ultimaLeitura',['../main_8c.html#acfd710104e00fbffbdd7111bd197a896',1,'main.c']]],
+  ['um_20acerto_1',['Sequência de um acerto',['../index.html#autotoc_md2',1,'']]],
+  ['uno_2',['Gravar o firmware no Uno',['../index.html#autotoc_md6',1,'']]],
+  ['uno_20r3_3',['Gigantes de MDF · Arduino Uno R3',['../index.html',1,'']]]
 ];

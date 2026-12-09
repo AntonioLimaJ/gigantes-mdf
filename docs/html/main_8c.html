@@ -81,7 +81,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Firmware de bancada com acesso direto aos periféricos AVR.  
+<p>Firmware do Gigante de MDF para ATmega328P (Arduino Uno R3, 16 MHz).  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
 <code>#include &lt;stdbool.h&gt;</code><br />
@@ -92,8 +92,8 @@ Gráfico de dependência de inclusões para main.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="main_8c__incl.png" border="0" usemap="#asrc_2main_8c" alt=""/></div>
 <map name="asrc_2main_8c" id="asrc_2main_8c">
-<area shape="rect" title="Firmware de bancada com acesso direto aos periféricos AVR." alt="" coords="151,5,240,31"/>
-<area shape="rect" href="config_8h.html" title="Parâmetros de calibração do chassi e do sensor." alt="" coords="5,79,79,104"/>
+<area shape="rect" title="Firmware do Gigante de MDF para ATmega328P (Arduino Uno R3, 16 MHz)." alt="" coords="151,5,240,31"/>
+<area shape="rect" href="config_8h.html" title="Parâmetros de calibração do Gigante de MDF." alt="" coords="5,79,79,104"/>
 <area shape="poly" title=" " alt="" coords="172,33,80,75,78,70,170,28"/>
 <area shape="rect" title=" " alt="" coords="103,79,186,104"/>
 <area shape="poly" title=" " alt="" coords="189,33,163,69,159,66,185,29"/>
@@ -109,10 +109,11 @@ Gráfico de dependência de inclusões para main.c:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerações</h2></td></tr>
 <tr class="memitem:a9d4630b1e0c310d9b8c562abd8114c49" id="r_a9d4630b1e0c310d9b8c562abd8114c49"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a> { <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97">PRONTO</a>
-, <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934">BLOQUEADO</a>
 , <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d">GIRANDO</a>
+, <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934">BLOQUEADO</a>
 , <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7">ELIMINADO</a>
  }</td></tr>
+<tr class="memdesc:a9d4630b1e0c310d9b8c562abd8114c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Situação do robô na prova.  <a href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49">Mais...</a><br /></td></tr>
 <tr class="separator:a9d4630b1e0c310d9b8c562abd8114c49"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e352fbe26ea6cfc595e5e3a26506421" id="r_a7e352fbe26ea6cfc595e5e3a26506421"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a> { <br />
 &#160;&#160;<a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7">PARAR</a>
@@ -123,67 +124,70 @@ Enumerações</h2></td></tr>
 &#160;&#160;<a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a610b34ff160b74eb5e3b89aa35ea1671">DIREITA</a>
 <br />
  }</td></tr>
+<tr class="memdesc:a7e352fbe26ea6cfc595e5e3a26506421"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentido de movimento dos motores.  <a href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Mais...</a><br /></td></tr>
 <tr class="separator:a7e352fbe26ea6cfc595e5e3a26506421"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Funções</h2></td></tr>
 <tr class="memitem:a7e613b11c59c252eab8eff648dc02dd3" id="r_a7e613b11c59c252eab8eff648dc02dd3"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7e613b11c59c252eab8eff648dc02dd3">tempoMs</a> (void)</td></tr>
+<tr class="memdesc:a7e613b11c59c252eab8eff648dc02dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê o relógio sem ser interrompido no meio da cópia.  <br /></td></tr>
 <tr class="separator:a7e613b11c59c252eab8eff648dc02dd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9e06486e8f26165d5f25385d8218588" id="r_aa9e06486e8f26165d5f25385d8218588"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aa9e06486e8f26165d5f25385d8218588">passou</a> (uint32_t agora, uint32_t desde, uint16_t prazo)</td></tr>
+<tr class="memdesc:aa9e06486e8f26165d5f25385d8218588"><td class="mdescLeft">&#160;</td><td class="mdescRight">Diz se já se passaram <code>prazo</code> ms desde <code>desde</code>.  <br /></td></tr>
 <tr class="separator:aa9e06486e8f26165d5f25385d8218588"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acbb267a121331e556b248aa3e3b4859c" id="r_acbb267a121331e556b248aa3e3b4859c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#acbb267a121331e556b248aa3e3b4859c">mostrarVidas</a> (void)</td></tr>
-<tr class="memdesc:acbb267a121331e556b248aa3e3b4859c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra as vidas em A1, A2 e A3, com nível alto para acender.  <br /></td></tr>
+<tr class="memdesc:acbb267a121331e556b248aa3e3b4859c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acende em A1, A2 e A3 um LED por vida restante.  <br /></td></tr>
 <tr class="separator:acbb267a121331e556b248aa3e3b4859c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a677e64b816e6902da30e64772d7b05b6" id="r_a677e64b816e6902da30e64772d7b05b6"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a677e64b816e6902da30e64772d7b05b6">demonstrarLed</a> (bool ligado)</td></tr>
-<tr class="memdesc:a677e64b816e6902da30e64772d7b05b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Controla D13 e reinicia a contagem de cada demonstração.  <br /></td></tr>
-<tr class="separator:a677e64b816e6902da30e64772d7b05b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aade9a452387be4e6955c3988f74de13f" id="r_aade9a452387be4e6955c3988f74de13f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aade9a452387be4e6955c3988f74de13f">aplicarMovimento</a> (<a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a> novo, uint8_t pwm)</td></tr>
-<tr class="memdesc:aade9a452387be4e6955c3988f74de13f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desliga os enables antes de mudar o sentido das rodas.  <br /></td></tr>
+<tr class="memdesc:aade9a452387be4e6955c3988f74de13f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aplica um movimento pelo L293D com o PWM indicado.  <br /></td></tr>
 <tr class="separator:aade9a452387be4e6955c3988f74de13f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c7af19d1c73d7b5ec72bfa15a02bff4" id="r_a7c7af19d1c73d7b5ec72bfa15a02bff4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7c7af19d1c73d7b5ec72bfa15a02bff4">controlarLaser</a> (bool ligar)</td></tr>
+<tr class="memdesc:a7c7af19d1c73d7b5ec72bfa15a02bff4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Liga ou desliga a sequência do laser (1 s aceso, 1 s apagado).  <br /></td></tr>
+<tr class="separator:a7c7af19d1c73d7b5ec72bfa15a02bff4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a32ddb864e0cc92556ba90573f408572b" id="r_a32ddb864e0cc92556ba90573f408572b"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a32ddb864e0cc92556ba90573f408572b">lerAdc</a> (void)</td></tr>
+<tr class="memdesc:a32ddb864e0cc92556ba90573f408572b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Faz uma conversão do ADC0 (LDR).  <br /></td></tr>
 <tr class="separator:a32ddb864e0cc92556ba90573f408572b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab1af659842f7960384afc89cf9a61769" id="r_ab1af659842f7960384afc89cf9a61769"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ab1af659842f7960384afc89cf9a61769">enviar</a> (char caractere)</td></tr>
-<tr class="separator:ab1af659842f7960384afc89cf9a61769"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7548ddbe234f78ee73474e4c4e950321" id="r_a7548ddbe234f78ee73474e4c4e950321"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a7548ddbe234f78ee73474e4c4e950321">mostrarAdc</a> (void)</td></tr>
-<tr class="separator:a7548ddbe234f78ee73474e4c4e950321"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a001a314abbf692adf576a93eeffa7da9" id="r_a001a314abbf692adf576a93eeffa7da9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a001a314abbf692adf576a93eeffa7da9">restaurarVidas</a> (void)</td></tr>
-<tr class="separator:a001a314abbf692adf576a93eeffa7da9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acca971e19487b771c9bb54633f1e5250" id="r_acca971e19487b771c9bb54633f1e5250"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#acca971e19487b771c9bb54633f1e5250">reiniciarVidas</a> (void)</td></tr>
+<tr class="memdesc:acca971e19487b771c9bb54633f1e5250"><td class="mdescLeft">&#160;</td><td class="mdescRight">Volta às 3 vidas e libera o robô.  <br /></td></tr>
+<tr class="separator:acca971e19487b771c9bb54633f1e5250"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4aa5f040f225e035639d21dca18d96f2" id="r_a4aa5f040f225e035639d21dca18d96f2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a4aa5f040f225e035639d21dca18d96f2">atualizarBotao</a> (uint32_t agora)</td></tr>
+<tr class="memdesc:a4aa5f040f225e035639d21dca18d96f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confirma o toque no botão (INT0) depois do debounce.  <br /></td></tr>
 <tr class="separator:a4aa5f040f225e035639d21dca18d96f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a43c253999242a754c91289210f6b71d7" id="r_a43c253999242a754c91289210f6b71d7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a43c253999242a754c91289210f6b71d7">atualizarMovimento</a> (uint32_t agora)</td></tr>
-<tr class="separator:a43c253999242a754c91289210f6b71d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a491a2c84c094e3b5519c82facb162b47" id="r_a491a2c84c094e3b5519c82facb162b47"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a491a2c84c094e3b5519c82facb162b47">atualizarSensor</a> (uint32_t agora)</td></tr>
-<tr class="memdesc:a491a2c84c094e3b5519c82facb162b47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detecta uma transição de escuro para claro, com histerese.  <br /></td></tr>
-<tr class="separator:a491a2c84c094e3b5519c82facb162b47"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad6e71f0d81b626d3ac4cd8992cba678b" id="r_ad6e71f0d81b626d3ac4cd8992cba678b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ad6e71f0d81b626d3ac4cd8992cba678b">interpretarComando</a> (char comando, uint32_t agora)</td></tr>
-<tr class="separator:ad6e71f0d81b626d3ac4cd8992cba678b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2025234b6e6f72445f3d7e2c5971b4f" id="r_ac2025234b6e6f72445f3d7e2c5971b4f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ac2025234b6e6f72445f3d7e2c5971b4f">atualizarAcerto</a> (uint32_t agora)</td></tr>
+<tr class="memdesc:ac2025234b6e6f72445f3d7e2c5971b4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conduz a sequência após um acerto: giro de 180° e espera de 5 s.  <br /></td></tr>
+<tr class="separator:ac2025234b6e6f72445f3d7e2c5971b4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1a17a4b400384c04b52636e7ffb833f" id="r_aa1a17a4b400384c04b52636e7ffb833f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aa1a17a4b400384c04b52636e7ffb833f">atualizarReceptor</a> (uint32_t agora)</td></tr>
+<tr class="memdesc:aa1a17a4b400384c04b52636e7ffb833f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê o LDR e registra um acerto na passagem de escuro para claro.  <br /></td></tr>
+<tr class="separator:aa1a17a4b400384c04b52636e7ffb833f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e003602576900399eadb7eeb3588dc4" id="r_a2e003602576900399eadb7eeb3588dc4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a2e003602576900399eadb7eeb3588dc4">interpretarComando</a> (char comando)</td></tr>
+<tr class="memdesc:a2e003602576900399eadb7eeb3588dc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa um comando recebido do RoboRemo.  <br /></td></tr>
+<tr class="separator:a2e003602576900399eadb7eeb3588dc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add2d7cdddfb682dcc0391e60cf42c7d6" id="r_add2d7cdddfb682dcc0391e60cf42c7d6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#add2d7cdddfb682dcc0391e60cf42c7d6">ISR</a> (TIMER0_OVF_vect)</td></tr>
+<tr class="memdesc:add2d7cdddfb682dcc0391e60cf42c7d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relógio: 16 MHz / 64 / 256 = estouro a cada 1,024 ms.  <br /></td></tr>
+<tr class="separator:add2d7cdddfb682dcc0391e60cf42c7d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa64c6dce15e9de9105b4ae9533c9a267" id="r_aa64c6dce15e9de9105b4ae9533c9a267"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aa64c6dce15e9de9105b4ae9533c9a267">ISR</a> (PCINT0_vect)</td></tr>
-<tr class="memdesc:aa64c6dce15e9de9105b4ae9533c9a267"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detecta a borda inicial do sinal UART recebido em D10.  <br /></td></tr>
+<tr class="memdesc:aa64c6dce15e9de9105b4ae9533c9a267"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detecta o bit de início do byte que chega em D10.  <br /></td></tr>
 <tr class="separator:aa64c6dce15e9de9105b4ae9533c9a267"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5686c229bdef50123688ab6cb1404230" id="r_a5686c229bdef50123688ab6cb1404230"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a5686c229bdef50123688ab6cb1404230">ISR</a> (TIMER2_COMPA_vect)</td></tr>
-<tr class="memdesc:a5686c229bdef50123688ab6cb1404230"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida início e parada, amostra oito bits e enfileira o byte.  <br /></td></tr>
+<tr class="memdesc:a5686c229bdef50123688ab6cb1404230"><td class="mdescLeft">&#160;</td><td class="mdescRight">Amostra os 8 bits no meio de cada bit e guarda o byte na fila.  <br /></td></tr>
 <tr class="separator:a5686c229bdef50123688ab6cb1404230"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad39420cdd896dd12c68e36313139d0a5" id="r_ad39420cdd896dd12c68e36313139d0a5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ad39420cdd896dd12c68e36313139d0a5">ISR</a> (TIMER1_COMPA_vect)</td></tr>
-<tr class="separator:ad39420cdd896dd12c68e36313139d0a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afea150fcd685610cb9f7672fce361e53" id="r_afea150fcd685610cb9f7672fce361e53"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#afea150fcd685610cb9f7672fce361e53">ISR</a> (INT0_vect)</td></tr>
+<tr class="memdesc:afea150fcd685610cb9f7672fce361e53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Botão de reinício das vidas (borda de subida em D2).  <br /></td></tr>
 <tr class="separator:afea150fcd685610cb9f7672fce361e53"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e097df9de383ec093e7f9f13f9e06f9" id="r_a6e097df9de383ec093e7f9f13f9e06f9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a6e097df9de383ec093e7f9f13f9e06f9">iniciarRobo</a> (void)</td></tr>
+<tr class="memdesc:a6e097df9de383ec093e7f9f13f9e06f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura GPIO, timers, ADC e interrupções.  <br /></td></tr>
 <tr class="separator:a6e097df9de383ec093e7f9f13f9e06f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aabfe749e90e5f167c0bfdd248ee79a31" id="r_aabfe749e90e5f167c0bfdd248ee79a31"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#aabfe749e90e5f167c0bfdd248ee79a31">executarRobo</a> (void)</td></tr>
-<tr class="separator:aabfe749e90e5f167c0bfdd248ee79a31"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+<tr class="memdesc:a840291bc02cba5474a4cb46a9b9566fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ponto de entrada: inicializa e roda o laço principal.  <br /></td></tr>
 <tr class="separator:a840291bc02cba5474a4cb46a9b9566fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variáveis</h2></td></tr>
 <tr class="memitem:ae8d63179023e3a9747841d0c57613b6e" id="r_ae8d63179023e3a9747841d0c57613b6e"><td class="memItemLeft" align="right" valign="top">static volatile uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ae8d63179023e3a9747841d0c57613b6e">relogioMs</a> = 0</td></tr>
 <tr class="separator:ae8d63179023e3a9747841d0c57613b6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35db91436ed63298b8e99560b33a4187" id="r_a35db91436ed63298b8e99560b33a4187"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a35db91436ed63298b8e99560b33a4187">pediuReset</a> = 0</td></tr>
-<tr class="separator:a35db91436ed63298b8e99560b33a4187"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1572806c28cdb5726cccf4791a94cfba" id="r_a1572806c28cdb5726cccf4791a94cfba"><td class="memItemLeft" align="right" valign="top">static volatile uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a1572806c28cdb5726cccf4791a94cfba">faseLed</a> = 0</td></tr>
-<tr class="separator:a1572806c28cdb5726cccf4791a94cfba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af5b3acbc0b8ca3a64830336402172706" id="r_af5b3acbc0b8ca3a64830336402172706"><td class="memItemLeft" align="right" valign="top">static volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#af5b3acbc0b8ca3a64830336402172706">demonstracao</a> = false</td></tr>
-<tr class="separator:af5b3acbc0b8ca3a64830336402172706"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85af1c3ab4293a298482b8c0575f0ab2" id="r_a85af1c3ab4293a298482b8c0575f0ab2"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a85af1c3ab4293a298482b8c0575f0ab2">fracaoMs</a> = 0</td></tr>
+<tr class="memdesc:a85af1c3ab4293a298482b8c0575f0ab2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Em unidades de 8 µs (0 a 124).  <br /></td></tr>
+<tr class="separator:a85af1c3ab4293a298482b8c0575f0ab2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9cd4121944dba2244e7338b0d2541d25" id="r_a9cd4121944dba2244e7338b0d2541d25"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a9cd4121944dba2244e7338b0d2541d25">filaBt</a> [8]</td></tr>
 <tr class="separator:a9cd4121944dba2244e7338b0d2541d25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe3dada3339e8dcb878cb8dd6d220b26" id="r_abe3dada3339e8dcb878cb8dd6d220b26"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#abe3dada3339e8dcb878cb8dd6d220b26">entradaBt</a> = 0</td></tr>
@@ -194,12 +198,14 @@ Variáveis</h2></td></tr>
 <tr class="separator:a38d08ce5407a4658646c1ddaf8c5c960"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2bffd4657db2db5f5c94f1c7778c08ad" id="r_a2bffd4657db2db5f5c94f1c7778c08ad"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a2bffd4657db2db5f5c94f1c7778c08ad">bitBt</a> = 0</td></tr>
 <tr class="separator:a2bffd4657db2db5f5c94f1c7778c08ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab232022d6d59c9f10fe2799c5cba52a7" id="r_ab232022d6d59c9f10fe2799c5cba52a7"><td class="memItemLeft" align="right" valign="top">static volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ab232022d6d59c9f10fe2799c5cba52a7">pediuReinicio</a> = false</td></tr>
+<tr class="separator:ab232022d6d59c9f10fe2799c5cba52a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1152c324c35402f12adc06b09a2769cc" id="r_a1152c324c35402f12adc06b09a2769cc"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49">Estado</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a1152c324c35402f12adc06b09a2769cc">estado</a> = <a class="el" href="main_8c.html#a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97">PRONTO</a></td></tr>
 <tr class="separator:a1152c324c35402f12adc06b09a2769cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a962683850ea16320ee5a3848e60f33fc" id="r_a962683850ea16320ee5a3848e60f33fc"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a962683850ea16320ee5a3848e60f33fc">movimento</a> = <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7">PARAR</a></td></tr>
-<tr class="separator:a962683850ea16320ee5a3848e60f33fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a95481bcece7922e619e51af5e454d41d" id="r_a95481bcece7922e619e51af5e454d41d"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a95481bcece7922e619e51af5e454d41d">vidas</a> = 3</td></tr>
 <tr class="separator:a95481bcece7922e619e51af5e454d41d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c03344d40c0ae8e2293261d509a090a" id="r_a3c03344d40c0ae8e2293261d509a090a"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a3c03344d40c0ae8e2293261d509a090a">laserLigado</a> = false</td></tr>
+<tr class="separator:a3c03344d40c0ae8e2293261d509a090a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adbf79997ed132439f14626118b74d834" id="r_adbf79997ed132439f14626118b74d834"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#adbf79997ed132439f14626118b74d834">leiturasAltas</a> = 0</td></tr>
 <tr class="separator:adbf79997ed132439f14626118b74d834"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a54a933265973a66aa0633f4c16ea52f8" id="r_a54a933265973a66aa0633f4c16ea52f8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a54a933265973a66aa0633f4c16ea52f8">sensorArmado</a> = false</td></tr>
@@ -208,17 +214,30 @@ Variáveis</h2></td></tr>
 <tr class="separator:a23dc9adc46060a0f0199d06134f3367e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a05ece4482c84be2cc3f0b98e06af81" id="r_a6a05ece4482c84be2cc3f0b98e06af81"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a6a05ece4482c84be2cc3f0b98e06af81">inicioDebounce</a> = 0</td></tr>
 <tr class="separator:a6a05ece4482c84be2cc3f0b98e06af81"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac56ec8988753c396c7fb614519cbcdb6" id="r_ac56ec8988753c396c7fb614519cbcdb6"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#ac56ec8988753c396c7fb614519cbcdb6">inicioEstado</a> = 0</td></tr>
-<tr class="separator:ac56ec8988753c396c7fb614519cbcdb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a29c4fbddeab04127238b117d7d20272b" id="r_a29c4fbddeab04127238b117d7d20272b"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#a29c4fbddeab04127238b117d7d20272b">ultimoComando</a> = 0</td></tr>
-<tr class="separator:a29c4fbddeab04127238b117d7d20272b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe59850fcdb84bd4a77fe5183ab9ddc9" id="r_abe59850fcdb84bd4a77fe5183ab9ddc9"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#abe59850fcdb84bd4a77fe5183ab9ddc9">instanteAcerto</a> = 0</td></tr>
+<tr class="separator:abe59850fcdb84bd4a77fe5183ab9ddc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acfd710104e00fbffbdd7111bd197a896" id="r_acfd710104e00fbffbdd7111bd197a896"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#acfd710104e00fbffbdd7111bd197a896">ultimaLeitura</a> = 0</td></tr>
 <tr class="separator:acfd710104e00fbffbdd7111bd197a896"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af13658947c98e8335378a938ea2de34f" id="r_af13658947c98e8335378a938ea2de34f"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8c.html#af13658947c98e8335378a938ea2de34f">valorAdc</a> = 0</td></tr>
-<tr class="separator:af13658947c98e8335378a938ea2de34f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Firmware de bancada com acesso direto aos periféricos AVR. </p>
+<div class="textblock"><p>Firmware do Gigante de MDF para ATmega328P (Arduino Uno R3, 16 MHz). </p>
+<p>Escrito só com registradores do AVR (avr-libc), sem bibliotecas do Arduino.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Periférico   </th><th class="markdownTableHeadNone">Uso    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Timer0   </td><td class="markdownTableBodyNone">PWM dos motores em D5 (OC0B) e D6 (OC0A) e relógio em ms pelo estouro    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Timer1   </td><td class="markdownTableBodyNone">Laser em D9 (OC1A): alterna sozinho a cada 1 s (modo CTC)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Timer2   </td><td class="markdownTableBodyNone">Amostragem da UART em software do Bluetooth (RX em D10)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ADC0   </td><td class="markdownTableBodyNone">Receptor de luz (LDR em A0)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">INT0   </td><td class="markdownTableBodyNone">Botão de reinício das vidas em D2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">PORTC   </td><td class="markdownTableBodyNone">LEDs de vida em A1, A2 e A3   </td></tr>
+</table>
 </div><h2 class="groupheader">Enumerações</h2>
 <a id="a9d4630b1e0c310d9b8c562abd8114c49" name="a9d4630b1e0c310d9b8c562abd8114c49"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9d4630b1e0c310d9b8c562abd8114c49">&#9670;&#160;</a></span>Estado</h2>
@@ -231,11 +250,17 @@ Variáveis</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Situação do robô na prova. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97" name="a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97"></a>PRONTO&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934" name="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934"></a>BLOQUEADO&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d" name="a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d"></a>GIRANDO&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7" name="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7"></a>ELIMINADO&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97" name="a9d4630b1e0c310d9b8c562abd8114c49a5b68c32f80c4afa6e61039843b2d1f97"></a>PRONTO&#160;</td><td class="fielddoc"><p>Aceita comandos e lê o receptor. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d" name="a9d4630b1e0c310d9b8c562abd8114c49ab7bc4b23cb474f5e3120ebf2ddb7357d"></a>GIRANDO&#160;</td><td class="fielddoc"><p>Atingido: girando 180°. Receptor desativado. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934" name="a9d4630b1e0c310d9b8c562abd8114c49aad90541d9b9b8164c462ce195e615934"></a>BLOQUEADO&#160;</td><td class="fielddoc"><p>Atingido: parado até completar 5 s. Receptor desativado. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7" name="a9d4630b1e0c310d9b8c562abd8114c49a074f5812fee27f0235b2637935f95ae7"></a>ELIMINADO&#160;</td><td class="fielddoc"><p>Sem vidas: parado até o botão de reinício. </p>
+</td></tr>
 </table>
 
 </div>
@@ -251,6 +276,8 @@ Variáveis</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Sentido de movimento dos motores. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7" name="a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7"></a>PARAR&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a7e352fbe26ea6cfc595e5e3a26506421a37bf7580bcae533900ff348026724e35" name="a7e352fbe26ea6cfc595e5e3a26506421a37bf7580bcae533900ff348026724e35"></a>FRENTE&#160;</td><td class="fielddoc"></td></tr>
@@ -296,7 +323,36 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Desliga os enables antes de mudar o sentido das rodas. </p>
+<p>Aplica um movimento pelo L293D com o PWM indicado. </p>
+<p>Os enables (D5 e D6) são desligados antes de trocar o sentido. Motor1: D4 (1A) e D3 (2A). Motor2: D7 (3A) e D8 (4A). </p>
+
+</div>
+</div>
+<a id="ac2025234b6e6f72445f3d7e2c5971b4f" name="ac2025234b6e6f72445f3d7e2c5971b4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2025234b6e6f72445f3d7e2c5971b4f">&#9670;&#160;</a></span>atualizarAcerto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void atualizarAcerto </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>agora</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Conduz a sequência após um acerto: giro de 180° e espera de 5 s. </p>
 
 </div>
 </div>
@@ -324,10 +380,12 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Confirma o toque no botão (INT0) depois do debounce. </p>
+
 </div>
 </div>
-<a id="a43c253999242a754c91289210f6b71d7" name="a43c253999242a754c91289210f6b71d7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43c253999242a754c91289210f6b71d7">&#9670;&#160;</a></span>atualizarMovimento()</h2>
+<a id="aa1a17a4b400384c04b52636e7ffb833f" name="aa1a17a4b400384c04b52636e7ffb833f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1a17a4b400384c04b52636e7ffb833f">&#9670;&#160;</a></span>atualizarReceptor()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -336,7 +394,7 @@ Variáveis</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void atualizarMovimento </td>
+          <td class="memname">static void atualizarReceptor </td>
           <td>(</td>
           <td class="paramtype">uint32_t&#160;</td>
           <td class="paramname"><em>agora</em></td><td>)</td>
@@ -350,10 +408,12 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Lê o LDR e registra um acerto na passagem de escuro para claro. </p>
+
 </div>
 </div>
-<a id="a491a2c84c094e3b5519c82facb162b47" name="a491a2c84c094e3b5519c82facb162b47"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a491a2c84c094e3b5519c82facb162b47">&#9670;&#160;</a></span>atualizarSensor()</h2>
+<a id="a7c7af19d1c73d7b5ec72bfa15a02bff4" name="a7c7af19d1c73d7b5ec72bfa15a02bff4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c7af19d1c73d7b5ec72bfa15a02bff4">&#9670;&#160;</a></span>controlarLaser()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -362,38 +422,10 @@ Variáveis</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void atualizarSensor </td>
-          <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>agora</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Detecta uma transição de escuro para claro, com histerese. </p>
-
-</div>
-</div>
-<a id="a677e64b816e6902da30e64772d7b05b6" name="a677e64b816e6902da30e64772d7b05b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a677e64b816e6902da30e64772d7b05b6">&#9670;&#160;</a></span>demonstrarLed()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void demonstrarLed </td>
+          <td class="memname">static void controlarLaser </td>
           <td>(</td>
           <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>ligado</em></td><td>)</td>
+          <td class="paramname"><em>ligar</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -404,59 +436,8 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Controla D13 e reinicia a contagem de cada demonstração. </p>
-
-</div>
-</div>
-<a id="ab1af659842f7960384afc89cf9a61769" name="ab1af659842f7960384afc89cf9a61769"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab1af659842f7960384afc89cf9a61769">&#9670;&#160;</a></span>enviar()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void enviar </td>
-          <td>(</td>
-          <td class="paramtype">char&#160;</td>
-          <td class="paramname"><em>caractere</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aabfe749e90e5f167c0bfdd248ee79a31" name="aabfe749e90e5f167c0bfdd248ee79a31"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aabfe749e90e5f167c0bfdd248ee79a31">&#9670;&#160;</a></span>executarRobo()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void executarRobo </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
+<p>Liga ou desliga a sequência do laser (1 s aceso, 1 s apagado). </p>
+<p>O Timer1 em CTC alterna o pino OC1A (D9) por hardware a cada CFG_LASER_MS. O software só inicia e para o timer. </p>
 
 </div>
 </div>
@@ -484,10 +465,12 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Configura GPIO, timers, ADC e interrupções. </p>
+
 </div>
 </div>
-<a id="ad6e71f0d81b626d3ac4cd8992cba678b" name="ad6e71f0d81b626d3ac4cd8992cba678b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad6e71f0d81b626d3ac4cd8992cba678b">&#9670;&#160;</a></span>interpretarComando()</h2>
+<a id="a2e003602576900399eadb7eeb3588dc4" name="a2e003602576900399eadb7eeb3588dc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e003602576900399eadb7eeb3588dc4">&#9670;&#160;</a></span>interpretarComando()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -499,18 +482,8 @@ Variáveis</h2></td></tr>
           <td class="memname">static void interpretarComando </td>
           <td>(</td>
           <td class="paramtype">char&#160;</td>
-          <td class="paramname"><em>comando</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>comando</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>agora</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -519,6 +492,8 @@ Variáveis</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Executa um comando recebido do RoboRemo. </p>
 
 </div>
 </div>
@@ -538,6 +513,8 @@ Variáveis</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Botão de reinício das vidas (borda de subida em D2). </p>
+
 </div>
 </div>
 <a id="aa64c6dce15e9de9105b4ae9533c9a267" name="aa64c6dce15e9de9105b4ae9533c9a267"></a>
@@ -556,12 +533,12 @@ Variáveis</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Detecta a borda inicial do sinal UART recebido em D10. </p>
+<p>Detecta o bit de início do byte que chega em D10. </p>
 
 </div>
 </div>
-<a id="ad39420cdd896dd12c68e36313139d0a5" name="ad39420cdd896dd12c68e36313139d0a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad39420cdd896dd12c68e36313139d0a5">&#9670;&#160;</a></span>ISR() <span class="overload">[3/4]</span></h2>
+<a id="add2d7cdddfb682dcc0391e60cf42c7d6" name="add2d7cdddfb682dcc0391e60cf42c7d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add2d7cdddfb682dcc0391e60cf42c7d6">&#9670;&#160;</a></span>ISR() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -569,12 +546,14 @@ Variáveis</h2></td></tr>
         <tr>
           <td class="memname">ISR </td>
           <td>(</td>
-          <td class="paramtype">TIMER1_COMPA_vect&#160;</td>
+          <td class="paramtype">TIMER0_OVF_vect&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Relógio: 16 MHz / 64 / 256 = estouro a cada 1,024 ms. </p>
 
 </div>
 </div>
@@ -594,7 +573,7 @@ Variáveis</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Valida início e parada, amostra oito bits e enfileira o byte. </p>
+<p>Amostra os 8 bits no meio de cada bit e guarda o byte na fila. </p>
 
 </div>
 </div>
@@ -622,6 +601,8 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Faz uma conversão do ADC0 (LDR). </p>
+
 </div>
 </div>
 <a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
@@ -640,31 +621,7 @@ Variáveis</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="a7548ddbe234f78ee73474e4c4e950321" name="a7548ddbe234f78ee73474e4c4e950321"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7548ddbe234f78ee73474e4c4e950321">&#9670;&#160;</a></span>mostrarAdc()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void mostrarAdc </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
+<p>Ponto de entrada: inicializa e roda o laço principal. </p>
 
 </div>
 </div>
@@ -692,7 +649,7 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Mostra as vidas em A1, A2 e A3, com nível alto para acender. </p>
+<p>Acende em A1, A2 e A3 um LED por vida restante. </p>
 
 </div>
 </div>
@@ -736,10 +693,12 @@ Variáveis</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Diz se já se passaram <code>prazo</code> ms desde <code>desde</code>. </p>
+
 </div>
 </div>
-<a id="a001a314abbf692adf576a93eeffa7da9" name="a001a314abbf692adf576a93eeffa7da9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a001a314abbf692adf576a93eeffa7da9">&#9670;&#160;</a></span>restaurarVidas()</h2>
+<a id="acca971e19487b771c9bb54633f1e5250" name="acca971e19487b771c9bb54633f1e5250"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acca971e19487b771c9bb54633f1e5250">&#9670;&#160;</a></span>reiniciarVidas()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -748,7 +707,7 @@ Variáveis</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void restaurarVidas </td>
+          <td class="memname">static void reiniciarVidas </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -761,6 +720,8 @@ Variáveis</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Volta às 3 vidas e libera o robô. </p>
 
 </div>
 </div>
@@ -787,6 +748,8 @@ Variáveis</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Lê o relógio sem ser interrompido no meio da cópia. </p>
 
 </div>
 </div>
@@ -857,28 +820,6 @@ Variáveis</h2></td></tr>
 
 </div>
 </div>
-<a id="af5b3acbc0b8ca3a64830336402172706" name="af5b3acbc0b8ca3a64830336402172706"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af5b3acbc0b8ca3a64830336402172706">&#9670;&#160;</a></span>demonstracao</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">volatile bool demonstracao = false</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="abe3dada3339e8dcb878cb8dd6d220b26" name="abe3dada3339e8dcb878cb8dd6d220b26"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abe3dada3339e8dcb878cb8dd6d220b26">&#9670;&#160;</a></span>entradaBt</h2>
 
@@ -923,28 +864,6 @@ Variáveis</h2></td></tr>
 
 </div>
 </div>
-<a id="a1572806c28cdb5726cccf4791a94cfba" name="a1572806c28cdb5726cccf4791a94cfba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1572806c28cdb5726cccf4791a94cfba">&#9670;&#160;</a></span>faseLed</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">volatile uint16_t faseLed = 0</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a9cd4121944dba2244e7338b0d2541d25" name="a9cd4121944dba2244e7338b0d2541d25"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9cd4121944dba2244e7338b0d2541d25">&#9670;&#160;</a></span>filaBt</h2>
 
@@ -964,6 +883,30 @@ Variáveis</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a85af1c3ab4293a298482b8c0575f0ab2" name="a85af1c3ab4293a298482b8c0575f0ab2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85af1c3ab4293a298482b8c0575f0ab2">&#9670;&#160;</a></span>fracaoMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile uint8_t fracaoMs = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Em unidades de 8 µs (0 a 124). </p>
 
 </div>
 </div>
@@ -989,8 +932,8 @@ Variáveis</h2></td></tr>
 
 </div>
 </div>
-<a id="ac56ec8988753c396c7fb614519cbcdb6" name="ac56ec8988753c396c7fb614519cbcdb6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac56ec8988753c396c7fb614519cbcdb6">&#9670;&#160;</a></span>inicioEstado</h2>
+<a id="abe59850fcdb84bd4a77fe5183ab9ddc9" name="abe59850fcdb84bd4a77fe5183ab9ddc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe59850fcdb84bd4a77fe5183ab9ddc9">&#9670;&#160;</a></span>instanteAcerto</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -999,7 +942,29 @@ Variáveis</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t inicioEstado = 0</td>
+          <td class="memname">uint32_t instanteAcerto = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3c03344d40c0ae8e2293261d509a090a" name="a3c03344d40c0ae8e2293261d509a090a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c03344d40c0ae8e2293261d509a090a">&#9670;&#160;</a></span>laserLigado</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool laserLigado = false</td>
         </tr>
       </table>
   </td>
@@ -1033,8 +998,8 @@ Variáveis</h2></td></tr>
 
 </div>
 </div>
-<a id="a962683850ea16320ee5a3848e60f33fc" name="a962683850ea16320ee5a3848e60f33fc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a962683850ea16320ee5a3848e60f33fc">&#9670;&#160;</a></span>movimento</h2>
+<a id="ab232022d6d59c9f10fe2799c5cba52a7" name="ab232022d6d59c9f10fe2799c5cba52a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab232022d6d59c9f10fe2799c5cba52a7">&#9670;&#160;</a></span>pediuReinicio</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1043,29 +1008,7 @@ Variáveis</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421">Movimento</a> movimento = <a class="el" href="main_8c.html#a7e352fbe26ea6cfc595e5e3a26506421a8dd0bdd4e5db210b1294d96d58eeb3c7">PARAR</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a35db91436ed63298b8e99560b33a4187" name="a35db91436ed63298b8e99560b33a4187"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a35db91436ed63298b8e99560b33a4187">&#9670;&#160;</a></span>pediuReset</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">volatile uint8_t pediuReset = 0</td>
+          <td class="memname">volatile bool pediuReinicio = false</td>
         </tr>
       </table>
   </td>
@@ -1154,50 +1097,6 @@ Variáveis</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">uint32_t ultimaLeitura = 0</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a29c4fbddeab04127238b117d7d20272b" name="a29c4fbddeab04127238b117d7d20272b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a29c4fbddeab04127238b117d7d20272b">&#9670;&#160;</a></span>ultimoComando</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint32_t ultimoComando = 0</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af13658947c98e8335378a938ea2de34f" name="af13658947c98e8335378a938ea2de34f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af13658947c98e8335378a938ea2de34f">&#9670;&#160;</a></span>valorAdc</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint16_t valorAdc = 0</td>
         </tr>
       </table>
   </td>

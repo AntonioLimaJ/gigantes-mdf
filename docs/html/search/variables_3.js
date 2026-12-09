@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['faseled_0',['faseLed',['../main_8c.html#a1572806c28cdb5726cccf4791a94cfba',1,'main.c']]],
-  ['filabt_1',['filaBt',['../main_8c.html#a9cd4121944dba2244e7338b0d2541d25',1,'main.c']]]
+  ['iniciodebounce_0',['inicioDebounce',['../main_8c.html#a6a05ece4482c84be2cc3f0b98e06af81',1,'main.c']]],
+  ['instanteacerto_1',['instanteAcerto',['../main_8c.html#abe59850fcdb84bd4a77fe5183ab9ddc9',1,'main.c']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['leiturasaltas_0',['leiturasAltas',['../main_8c.html#adbf79997ed132439f14626118b74d834',1,'main.c']]]
+  ['pediureinicio_0',['pediuReinicio',['../main_8c.html#ab232022d6d59c9f10fe2799c5cba52a7',1,'main.c']]]
 ];

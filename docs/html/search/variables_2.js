@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['entradabt_0',['entradaBt',['../main_8c.html#abe3dada3339e8dcb878cb8dd6d220b26',1,'main.c']]],
-  ['estado_1',['estado',['../main_8c.html#a1152c324c35402f12adc06b09a2769cc',1,'main.c']]]
+  ['filabt_0',['filaBt',['../main_8c.html#a9cd4121944dba2244e7338b0d2541d25',1,'main.c']]],
+  ['fracaoms_1',['fracaoMs',['../main_8c.html#a85af1c3ab4293a298482b8c0575f0ab2',1,'main.c']]]
 ];

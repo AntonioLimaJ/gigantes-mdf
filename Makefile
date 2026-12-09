@@ -4,7 +4,8 @@ CC := avr-gcc
 OBJCOPY := avr-objcopy
 SIZE := avr-size
 AVRDUDE ?= avrdude
-PORT ?=
+# Sem PORT=..., usa a primeira porta serial USB encontrada (Linux/macOS).
+PORT ?= $(firstword $(wildcard /dev/ttyACM* /dev/ttyUSB* /dev/cu.usbmodem* /dev/cu.usbserial*))
 BUILD := build
 TARGET := $(BUILD)/gigantes_mdf
 CPPFLAGS := -DF_CPU=$(F_CPU)
@@ -25,7 +26,7 @@ $(TARGET).hex: $(TARGET).elf
 	$(OBJCOPY) -O ihex -R .eeprom $< $@
 
 upload: $(TARGET).hex
-	@test -n "$(PORT)" || { echo "Informe PORT com a porta do Uno."; exit 2; }
+	@test -n "$(PORT)" || { echo "Uno não encontrado. Conecte pela USB ou informe PORT=/dev/ttyXXX."; exit 2; }
 	$(AVRDUDE) -p m328p -c arduino -P "$(PORT)" -b 115200 -D -U flash:w:$<:i
 
 clean:

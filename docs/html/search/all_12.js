@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['·_20arduino_20uno_20r3_0',['Gigantes de MDF · Arduino Uno R3',['../index.html',1,'']]]
+  ['vidas_0',['vidas',['../main_8c.html#a95481bcece7922e619e51af5e454d41d',1,'main.c']]]
 ];

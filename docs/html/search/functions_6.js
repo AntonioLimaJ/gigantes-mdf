@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['passou_0',['passou',['../main_8c.html#aa9e06486e8f26165d5f25385d8218588',1,'main.c']]]
+  ['reiniciarvidas_0',['reiniciarVidas',['../main_8c.html#acca971e19487b771c9bb54633f1e5250',1,'main.c']]]
 ];

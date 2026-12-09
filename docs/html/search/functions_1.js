@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['demonstrarled_0',['demonstrarLed',['../main_8c.html#a677e64b816e6902da30e64772d7b05b6',1,'main.c']]]
+  ['controlarlaser_0',['controlarLaser',['../main_8c.html#a7c7af19d1c73d7b5ec72bfa15a02bff4',1,'main.c']]]
 ];

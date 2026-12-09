@@ -1,149 +1,186 @@
 # Gigantes de MDF · Arduino Uno R3
 
-Projeto que utiliza um emissor a laser 300mW, um LDR, 2 pilhas de 12800 mAH e um sensor HC-05 para o controle, que é feito por um aplicativo de celular.
-Funciona como um carrinho de controle remoto que atira e recebe laser, em uma espécie de laser tag.
+Firmware do robô do trabalho **Programação de Hardware 2026 – Gigantes de MDF**.
+O robô é um carrinho de laser tag controlado pelo celular (app **RoboRemo**
+pelo Bluetooth HC-05). Ele atira com um laser vermelho e tem um receptor
+de luz (LDR) que conta os acertos do adversário em 3 LEDs de vida.
 
-## Compile e grave o Uno R3 pela USB
+O código está em C puro para o **ATmega328P**, só com registradores do AVR
+(avr-libc), sem bibliotecas do Arduino nem shields.
 
-Em Debian ou Ubuntu, instale as ferramentas e abra um terminal na pasta
-que contém o Makefile.
+## O que o firmware faz (requisitos do edital)
 
-```sh
-sudo apt install make gcc-avr avr-libc binutils-avr avrdude
-make
-```
-
-O Makefile gera `build/gigantes_mdf.elf` e `build/gigantes_mdf.hex`.
-O ZIP também inclui uma cópia já compilada em `gigantes_mdf.hex`.
-Use o arquivo em `build/` para gravar alterações feitas no código.
-
-Conecte o Uno por USB de dados. Feche o Monitor Serial antes de gravar.
-Execute o comando a seguir, trocando `/dev/ttyACM0` pela porta do Uno.
-
-```sh
-make upload PORT=/dev/ttyACM0
-```
-
-No Windows, com o AVRDUDE no PATH, você pode gravar o HEX já compilado
-pelo PowerShell. Abra a pasta extraída e troque `COM3` pela porta exibida
-para o Uno no Gerenciador de Dispositivos.
-
-```powershell
-avrdude -p m328p -c arduino -P COM3 -b 115200 -D -U flash:w:gigantes_mdf.hex:i
-```
-
-A gravação usa o bootloader padrão do Uno R3. Depois dela, abra um
-terminal serial em **9600 baud, 8N1**. O Monitor Serial do Arduino IDE
-também pode ser usado apenas como terminal. Envie uma letra maiúscula
-por vez.
-
-## Comandos de bancada
-
-| Comando | Ação |
+| Requisito do edital | Como foi feito |
 | --- | --- |
-| `T` | Alterna o LED frontal. Um toque inicia a sequência de 1 s aceso e 1 s apagado, em repetição. Outro toque desliga. |
-| `P` | Mostra a última leitura válida do LDR em A0, de 0 a 1023. Durante o bloqueio mantém o último valor. |
-| `F` / `B` | Avança / recua. |
-| `L` / `R` | Gira à esquerda / direita. |
-| `S` | Para o movimento atual, inclusive um giro em andamento. |
+| Motores controlados pelo periférico PWM | Timer0 em Fast PWM nos enables do L293D (D5 = OC0B, D6 = OC0A) |
+| Laser controlado por timer, 1 s ligado e 1 s desligado | Timer1 em modo CTC alterna o pino OC1A (D9) por hardware a cada 1 s. O botão **Atirar** liga e desliga a sequência |
+| 3 LEDs de vida, cada um em um GPIO, começando acesos | A1, A2 e A3. Cada acerto apaga um. Os 3 apagados indicam eliminação |
+| Botão para reiniciar as vidas (de preferência por interrupção) | Botão em D2 pela interrupção externa INT0 |
+| Ao detectar o laser: desativar motores e receptor e reativar após 5 s | Os motores param para comandos e o ADC deixa de ler o LDR por 5 s |
+| A cada acerto: apagar um LED e girar 180° no próprio eixo | Logo após o acerto o robô apaga um LED e gira 180°. Depois fica parado até completar os 5 s |
+| Sem bibliotecas prontas | Só `avr/io.h` e `avr/interrupt.h` (avr-libc, fornecida pela Microchip) |
+| Documentação com Doxygen | `doxygen Doxyfile` gera `docs/html` |
 
-O robô inicia parado e os comandos manuais expiram após 700 ms. O teste de
-movimento pode começar com as rodas suspensas. A USB do Uno continua disponível para diagnóstico e comandos. O aplicativo
-pode enviar os comandos de movimento e parada pelo Bluetooth.
+### Sequência de um acerto
 
-## Controle pelo celular
+```
+acerto ─► apaga 1 LED ─► gira 180° (CFG_GIRO_MS) ─► parado ─► 5 s após o acerto: motores e receptor reativados
+          receptor e comandos de movimento desativados durante todo o intervalo
+```
 
-O conector `HC-5` no KiCad tem GND no pino 1, 5 V no pino 2,
-sinal do Uno para o módulo no pino 3 (D11 pelo divisor R1/R2) e
-sinal do módulo para o Uno no pino 4 (D10). Confira a ordem dos sinais
-e a tensão de alimentação do seu módulo antes de encaixá-lo.
-O firmware recebe em D10 por UART em software usando interrupção de
-mudança de pino e Timer2. D11 fica em nível de repouso e o firmware
-só recebe comandos pelo Bluetooth. A leitura `P` está disponível pela USB.
+Com 0 vidas, o robô fica **eliminado**: não anda nem lê o receptor até alguém
+apertar o botão de reinício. O laser continua obedecendo o botão Atirar.
 
-1. Use um aplicativo compatível com o perfil do seu módulo. Para um
-   módulo HC-05 em modo de dados, use um aplicativo de terminal ou
-   controle Bluetooth Classic com suporte a SPP.
-2. Configure o módulo para UART em **9600 baud, 8N1** no modo de dados.
-   Essa configuração é entre o módulo e o Uno. No celular, pareie e
-   conecte ao módulo pelo aplicativo.
-3. Configure os botões para enviar caracteres de texto maiúsculos.
-   Use `F` para frente, `B` para ré, `L` para esquerda, `R` para
-   direita e `S` para parar.
-4. Configure o aplicativo para repetir a letra enquanto o botão
-   estiver pressionado (por exemplo, a cada 200 ms) e enviar `S`
-   ao soltar. Sem renovação, o Uno para o movimento manual após 700 ms.
-   Aplicativos que enviam uma única letra ainda permitem testar movimentos
-   curtos. Configure a repetição para movimento contínuo.
+## Mapa de periféricos
 
-O botão **Atirar** aciona a saída frontal. Configure o botão para enviar `T` uma vez por toque. Desative a repetição nesse botão e deixe a ação ao soltar vazia.
+| Periférico | Uso |
+| --- | --- |
+| Timer0 | PWM dos motores (~977 Hz) e relógio de milissegundos pelo estouro |
+| Timer1 | Laser em D9 (OC1A), alternando por hardware a cada 1 s |
+| Timer2 | UART em software para receber do HC-05 em D10 (9600 8N1) |
+| ADC0 | LDR em A0 |
+| INT0 | Botão de reinício das vidas em D2 |
+| PCINT2 | Detecta o início de cada byte do Bluetooth em D10 |
 
-## Análise do esquema KiCad
+O HC-05 está em D10/D11 na placa, e não nos pinos da UART de hardware (D0/D1).
+Por isso, a recepção foi feita em software. Assim, a USB fica livre para gravar
+sem desconectar o módulo.
 
-| Função | Pinos do Uno | Evidência no esquema |
+## Guia de instalação (placa nova, tudo em bornes)
+
+Todos os bornes são de 2 vias. O **pino 1** é o que tem o pad quadrado na placa.
+
+| Borne na placa | O que ligar | Pino 1 | Pino 2 |
+| --- | --- | --- | --- |
+| **Alimentação1** | Bateria (pack das pilhas) | **–** (GND) | **+** |
+| **ON/OFF1** | Chave liga/desliga | um terminal da chave | outro terminal |
+| **Motor1** | Motor da roda 1 | fio do motor | outro fio do motor |
+| **Motor2** | Motor da roda 2 | fio do motor | outro fio do motor |
+| **Laser1** | Módulo/diodo laser vermelho | **–** do laser | **+** do laser (5 V) |
+| **LDR1** | LDR (receptor com difusor de 20 mm) | qualquer perna | outra perna |
+| **LED1** (vida 1) | LED | **cátodo (–, perna curta)** | **ânodo (+, perna longa)** |
+| **LED2** (vida 2) | LED | **ânodo (+, perna longa)** | **cátodo (–, perna curta)** |
+| **LED3** (vida 3) | LED | **cátodo (–, perna curta)** | **ânodo (+, perna longa)** |
+| **Reset1** | Botão de reinício das vidas (NA) | um terminal | outro terminal |
+
+> ⚠️ **Atenção aos LEDs:** o LED2 tem a polaridade invertida em relação ao LED1
+> e ao LED3 na placa. Se um LED de vida não acender, inverta os fios dele no borne.
+
+**Conector HC-5 (módulo Bluetooth HC-05), 4 pinos:**
+
+| Pino da placa | Pino do HC-05 | Ligação no Uno |
 | --- | --- | --- |
-| Motor 1 | D5 PWM, D4 e D3 direção | L293D, EN1,2 e entradas 1A/2A |
-| Motor 2 | D6 PWM, D7 e D8 direção | L293D, EN3,4 e entradas 3A/4A |
-| Vidas | A1, A2, A3 | Saídas ativas em nível alto, com R4–R6 de 330 Ω no retorno ao GND |
-| Botão de vidas | D2 / INT0 | R3 de 10 kΩ para GND. O botão aplica 5 V ao pressionar |
-| LDR | A0 / ADC0 | LDR entre 5 V e A0. R7 de 10 kΩ para GND e C8 de 100 nF em A0. Mais luz eleva a leitura |
-| Luz frontal | D13 | LED comum com resistor de 330 Ω em série |
-| USB serial | D0 e D1 | Sem ligação a periféricos da PCB |
-| Bluetooth | D10 (recepção), D11 (repouso) | Conector HC-5, pinos 4 e 3 |
+| 1 | GND | GND |
+| 2 | VCC | 5 V |
+| 3 | RXD | D11 pelo divisor R1/R2 (5 V → 3,3 V) |
+| 4 | TXD | D10 |
 
-O L293D tem alimentação lógica de 5 V do Uno e alimentação dos motores na
-mesma rede VIN que entra no Uno. Confira a tensão e a corrente dos motores
-com os componentes que o grupo montou. O esquema tem os enables dos motores
-em nível baixo por resistores de 10 kΩ durante o reset.
+Os pinos STATE e EN do HC-05 ficam sem ligação.
 
-A checagem do KiCad indicou zero pads sem conexão e zero divergências entre
-PCB e esquemático. Também listou três pontas de trilha pendentes, sete
-sobreposições de serigrafia e 37 avisos de bibliotecas de footprints
-indisponíveis neste ambiente. Essas verificações são do projeto digital.
-A montagem física e as dimensões mecânicas exigem conferência no protótipo.
+**Arduino Uno:** encaixe a placa no Uno (shield próprio). A bateria entra pelo
+VIN depois da chave ON/OFF e alimenta também o L293D (VCC2 dos motores).
+O 5 V do Uno alimenta a lógica, o laser, o LDR, o botão e o HC-05.
+
+**Montagem mecânica (edital):** laser no centro do robô a 100 mm de altura,
+receptor (LDR com difusor de 20 mm) **à direita do laser** na mesma altura e
+LEDs de vida apontados para cima, sem cobrir o LDR. As dimensões máximas são 200 × 200 × 200 mm.
+
+### Pino a pino (para conferência)
+
+| Função | Pino do Uno | Componente |
+| --- | --- | --- |
+| Motor1 PWM / sentido | D5 / D4, D3 | L293D EN1,2 / 1A, 2A |
+| Motor2 PWM / sentido | D6 / D7, D8 | L293D EN3,4 / 3A, 4A |
+| Laser | D9 | R8 1 kΩ → base do BC337 (R9 10 kΩ para GND) |
+| LDR | A0 | R7 10 kΩ para GND e C8 100 nF |
+| Vidas | A1, A2, A3 | R4, R5, R6 330 Ω para GND |
+| Botão de vidas | D2 (INT0) | R3 10 kΩ para GND, o botão leva 5 V |
+| HC-05 TX → Uno | D10 | — |
+| Uno → HC-05 RX | D11 | divisor R1 1 kΩ / R2 2 kΩ |
+
+## Gravar o firmware no Uno
+
+### Windows (dois cliques)
+
+1. Instale o **Arduino IDE** ([arduino.cc/en/software](https://www.arduino.cc/en/software)),
+   abra-o uma vez e selecione a placa **Arduino Uno**. O script usa o compilador
+   e o avrdude que vêm com ele.
+2. Baixe este repositório (**Code → Download ZIP**) e extraia.
+3. Ligue o Uno na USB com um cabo **de dados**.
+4. Dê dois cliques em **`gravar.bat`**.
+
+O script acha a porta do Uno sozinho (Arduino original, CH340, FTDI ou CP210x)
+e ignora as portas Bluetooth. Depois compila o `src/` e grava. Se houver mais
+de uma porta possível, ele mostra uma lista para você escolher.
+
+| Comando | Para quê |
+| --- | --- |
+| `gravar.bat` | Compila e grava |
+| `gravar.bat -Portas` | Só mostra as portas COM e qual parece ser o Uno |
+| `gravar.bat -Porta COM5` | Grava numa porta específica |
+
+Sem o compilador, o script grava o `gigantes_mdf.hex` que já vem compilado no repositório.
+
+### Linux / macOS
+
+```sh
+sudo apt install make gcc-avr avr-libc binutils-avr avrdude   # Debian/Ubuntu
+make upload                 # acha /dev/ttyACM*, /dev/ttyUSB* ou /dev/cu.usb*
+make upload PORT=/dev/ttyACM1   # para escolher a porta
+```
+
+## Configurar o RoboRemo (celular)
+
+1. **Parear o HC-05:** ligue o robô (o LED do HC-05 pisca rápido). No Android,
+   vá em *Configurações → Bluetooth*, pareie com **HC-05** e use o PIN **1234**
+   (ou **0000**). O módulo já vem de fábrica em 9600 baud, que é o valor que o firmware usa.
+2. **Conectar:** no RoboRemo, toque em **menu → connect → Bluetooth (RFCOMM)**
+   e escolha o HC-05. O LED do módulo passa a piscar devagar.
+3. **Montar a tela:** toque em **menu → edit ui**. Toque em um espaço vazio,
+   escolha **button** e crie os botões da tabela. Em cada botão, toque nele e use
+   **set press action** e **set release action**.
+
+   | Botão | press action | release action |
+   | --- | --- | --- |
+   | Frente | `F` | `S` |
+   | Ré | `B` | `S` |
+   | Esquerda | `L` | `S` |
+   | Direita | `R` | `S` |
+   | Parar | `S` | *(vazio)* |
+   | Atirar | `T` | *(vazio)* |
+
+4. Saia com **menu → don't edit ui**. Para guardar a tela, use **menu → interface → save**.
+
+O robô anda enquanto o botão está pressionado e para ao soltar. **Atirar**
+liga a sequência do laser (1 s aceso, 1 s apagado) e um segundo toque a desliga.
+O RoboRemo manda uma quebra de linha depois de cada comando, e o firmware a ignora.
 
 ## Teste e calibração
 
-Calibre com o LED frontal desligado. No Monitor Serial pelo USB, envie P para medir a maior leitura com luz ambiente e a menor leitura estável com uma lanterna LED. Em src/config.h, coloque CFG_LIMIAR_LUZ entre essas leituras e CFG_LIMIAR_ESCURO entre a maior leitura ambiente e o limiar alto. Recompile e grave o HEX novo se mudar os limiares. Durante o bloqueio de 5 s, P mantém a última leitura.
+Todos os ajustes ficam em [`src/config.h`](src/config.h). Depois de mudar um valor, rode `gravar.bat` de novo.
 
-1. Ao iniciar, verifique os três LEDs de vidas. Pressione o botão em D2 para
-   restaurá-los e parar os motores.
-2. Envie `T` para verificar o LED frontal. O Timer1 gera interrupções a
-   cada 1 ms e troca o nível do LED a cada 1.000 interrupções.
-3. Use `P` sob a luz ambiente e depois ilumine o LDR com uma lanterna LED. O evento é disparado pela leitura física de A0. A lanterna serve como fonte de luz para o teste.
-   Em `src/config.h`, ajuste `CFG_LIMIAR_LUZ` para ficar entre as duas leituras e
-   `CFG_LIMIAR_ESCURO` abaixo dele, com margem em relação à luz ambiente. O
-   sensor rearma depois de voltar abaixo do limiar baixo e precisa de três
-   leituras altas consecutivas para contar um evento.
-4. Verifique se `F` move as duas rodas para frente. Se alguma girar ao
-   contrário, ajuste `CFG_INVERTER_MOTOR1` ou `CFG_INVERTER_MOTOR2` em `src/config.h`.
-   Os enables D5 e D6 usam PWM de hardware do Timer0, a cerca de 977 Hz.
-5. Ilumine o LDR brevemente e verifique se um LED de vida apaga e os motores
-   param. O software suspende as leituras do ADC por 5 s. Em seguida,
-   comanda o giro. Se ainda houver vidas, volta a ler o sensor a partir do
-   início do giro. Após o giro do terceiro acerto, fica parado até a
-   restauração pelo botão.
-6. Para aproximar o giro de 180°, marque a orientação inicial no piso,
-   provoque um evento iluminando o LDR com a lanterna e ajuste `CFG_GIRO_MS` após observar o ângulo.
-   O projeto não mostra encoders. O giro é estimado pelo tempo e varia com
-   bateria, piso e aderência das rodas.
+1. **Vidas:** ao ligar, os 3 LEDs acendem. O botão Reset1 restaura as 3 vidas a qualquer momento.
+2. **Sentido das rodas:** com as rodas suspensas, segure **Frente**. Se uma roda
+   girar ao contrário, troque `CFG_INVERTER_MOTOR1` ou `CFG_INVERTER_MOTOR2`.
+   Outra opção é inverter os fios do motor no borne.
+3. **Laser:** toque em **Atirar**. O laser deve piscar 1 s aceso e 1 s apagado até o próximo toque.
+4. **Receptor:** acerte o LDR com o laser. Um LED de vida apaga, o robô gira e
+   fica parado até completar 5 s. Se ele não detectar o laser, abaixe
+   `CFG_LIMIAR_LUZ`. Se disparar sozinho com a luz ambiente, aumente o limiar.
+   `CFG_LIMIAR_ESCURO` precisa ficar abaixo de `CFG_LIMIAR_LUZ`.
+5. **Giro de 180°:** marque a posição no chão, provoque um acerto e ajuste
+   `CFG_GIRO_MS` até o giro chegar a meia volta. Sem encoders, o giro é
+   medido por tempo e muda com a bateria e o piso.
 
-O edital pede parada de 5 s e giro em cada acerto. A sequência adotada
-é parar por 5 s e girar em cada acerto, inclusive no terceiro. Durante
-a espera e o giro finais, o firmware bloqueia novos acertos e comandos
-de movimento. O comando de parada `S` também interrompe o giro final.
+## Estrutura do repositório
 
-## Doxygen e entrega
+| Caminho | Conteúdo |
+| --- | --- |
+| `src/main.c` | Firmware |
+| `src/config.h` | Ajustes de calibração |
+| `gravar.bat`, `gravar.ps1` | Compilar e gravar no Windows com detecção de porta |
+| `Makefile` | Compilar e gravar no Linux/macOS |
+| `gigantes_mdf.hex` | Firmware já compilado |
+| `Doxyfile`, `docs/html/` | Documentação Doxygen (abra `docs/html/index.html`) |
 
-Execute `doxygen Doxyfile` na pasta deste README para gerar a documentação.
-Abra `docs/html/index.html` no navegador. Para a entrega exigida no edital,
-versionem `README.md`, `Doxyfile`, `Makefile` e `src/` no repositório GitHub do
-grupo. Os arquivos desta entrega incluem o código e os comentários para
-Doxygen. A publicação no GitHub fica com o grupo.
-
-## Verificação desta versão
-
-O código C compilou com avr-gcc 14.2 para o ATmega328P. O binário
-usou 1.976 bytes de flash e 47 bytes de SRAM para dados estáticos.
-O ZIP inclui a documentação HTML gerada pelo Doxygen. A gravação e
-os testes físicos ainda precisam ser feitos no Uno, incluindo a recepção Bluetooth com o módulo e o aplicativo do grupo.
+Para regerar a documentação: `doxygen Doxyfile`.
