@@ -54,6 +54,8 @@ sem desconectar o módulo.
 
 ## Guia de instalação (placa nova, tudo em bornes)
 
+O projeto da placa está em [`hardware/`](hardware/) (KiCad: `robo_face_unica.kicad_pro`).
+
 Todos os bornes são de 2 vias. O **pino 1** é o que tem o pad quadrado na placa.
 
 | Borne na placa | O que ligar | Pino 1 | Pino 2 |
@@ -187,6 +189,7 @@ Todos os ajustes ficam em [`src/config.h`](src/config.h). Depois de mudar um val
 | `gravar.bat`, `gravar.ps1` | Compilar e gravar no Windows com detecção de porta |
 | `Makefile` | Compilar e gravar no Linux/macOS |
 | `gigantes_mdf.hex` | Firmware já compilado |
+| `hardware/` | Projeto KiCad da placa nova (esquema, PCB, Gerbers e G-code da fresadora) |
 | `Doxyfile`, `docs/html/` | Documentação Doxygen (abra `docs/html/index.html`) |
 
 Para regerar a documentação: `doxygen Doxyfile`.

@@ -23,6 +23,7 @@
   <td id="projectalign">
    <div id="projectname">Gigantes de MDF
    </div>
+   <div id="projectbrief">Robô de laser tag com ATmega328P - Programação de Hardware 2026</div>
   </td>
  </tr>
  </tbody>
@@ -123,6 +124,7 @@ Mapa de periféricos</h1>
 <p>O HC-05 está em D10/D11 na placa, e não nos pinos da UART de hardware (D0/D1). Por isso, a recepção foi feita em software. Assim, a USB fica livre para gravar sem desconectar o módulo.</p>
 <h1><a class="anchor" id="autotoc_md4"></a>
 Guia de instalação (placa nova, tudo em bornes)</h1>
+<p>O projeto da placa está em <a href="hardware/"><code>hardware/</code></a> (KiCad: <code>robo_face_unica.kicad_pro</code>).</p>
 <p>Todos os bornes são de 2 vias. O <b>pino 1</b> é o que tem o pad quadrado na placa.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -269,6 +271,8 @@ Estrutura do repositório</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>gigantes_mdf.hex</code>   </td><td class="markdownTableBodyNone">Firmware já compilado    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>hardware/</code>   </td><td class="markdownTableBodyNone">Projeto KiCad da placa nova (esquema, PCB, Gerbers e G-code da fresadora)    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>Doxyfile</code>, <code>docs/html/</code>   </td><td class="markdownTableBodyNone">Documentação Doxygen (abra <code>docs/html/index.html</code>)   </td></tr>
 </table>
 <p>Para regerar a documentação: <code>doxygen Doxyfile</code>. </p>

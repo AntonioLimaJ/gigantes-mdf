@@ -1,4 +1,5 @@
 PROJECT_NAME           = "Gigantes de MDF"
+PROJECT_BRIEF          = "Robô de laser tag com ATmega328P - Programação de Hardware 2026"
 OUTPUT_DIRECTORY       = docs
 OUTPUT_LANGUAGE        = Brazilian
 INPUT                  = README.md src
