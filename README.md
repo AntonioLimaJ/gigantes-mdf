@@ -13,7 +13,7 @@ O código está em C puro para o **ATmega328P**, só com registradores do AVR
 | Requisito do edital | Como foi feito |
 | --- | --- |
 | Motores controlados pelo periférico PWM | Timer0 em Fast PWM nos enables do L293D (D5 = OC0B, D6 = OC0A) |
-| Laser controlado por timer, 1 s ligado e 1 s desligado | Timer1 em modo CTC alterna o pino OC1A (D9) por hardware a cada 1 s. O botão **Atirar** liga e desliga a sequência |
+| Laser controlado por timer, 1 s ligado e 1 s desligado | Timer1 em modo CTC alterna o pino OC1A (D9) por hardware a cada 1 s. O laser fica sempre ativo desde que o robô é ligado |
 | 3 LEDs de vida, cada um em um GPIO, começando acesos | A1, A2 e A3. Cada acerto apaga um. Os 3 apagados indicam eliminação |
 | Botão para reiniciar as vidas (de preferência por interrupção) | Botão em D2 pela interrupção externa INT0 |
 | Ao detectar o laser: desativar motores e receptor e reativar após 5 s | Os motores param para comandos e o ADC deixa de ler o LDR por 5 s |
@@ -33,8 +33,8 @@ inclusive `S` e `T`. Assim nenhum botão do app interrompe ou altera o giro, e
 nenhum comando fica guardado para executar depois. O laser continua no estado
 em que estava.
 
-Com 0 vidas, o robô fica **eliminado** e totalmente inativo: o laser apaga e
-os motores, o receptor e os comandos ficam desativados até alguém apertar o
+Com 0 vidas, o robô fica **eliminado** e inativo: os motores,
+o receptor e os comandos ficam desativados até alguém apertar o
 botão de reinício.
 
 ## Mapa de periféricos
@@ -155,12 +155,11 @@ make upload PORT=/dev/ttyACM1   # para escolher a porta
    | Esquerda | `L` | `S` |
    | Direita | `R` | `S` |
    | Parar | `S` | *(vazio)* |
-   | Atirar | `T` | *(vazio)* |
 
 4. Saia com **menu → don't edit ui**. Para guardar a tela, use **menu → interface → save**.
 
-O robô anda enquanto o botão está pressionado e para ao soltar. **Atirar**
-liga a sequência do laser (1 s aceso, 1 s apagado) e um segundo toque a desliga.
+O robô anda enquanto o botão está pressionado e para ao soltar. O laser
+não tem botão: fica sempre piscando, 1 s aceso e 1 s apagado, desde que o robô é ligado.
 O RoboRemo manda uma quebra de linha depois de cada comando, e o firmware a ignora.
 
 ## Teste e calibração
@@ -171,7 +170,7 @@ Todos os ajustes ficam em [`src/config.h`](src/config.h). Depois de mudar um val
 2. **Sentido das rodas:** com as rodas suspensas, segure **Frente**. Se uma roda
    girar ao contrário, troque `CFG_INVERTER_MOTOR1` ou `CFG_INVERTER_MOTOR2`.
    Outra opção é inverter os fios do motor no borne.
-3. **Laser:** toque em **Atirar**. O laser deve piscar 1 s aceso e 1 s apagado até o próximo toque.
+3. **Laser:** ligue o robô. O laser deve piscar 1 s aceso e 1 s apagado, sem precisar de botão.
 4. **Receptor:** acerte o LDR com o laser. Um LED de vida apaga, o robô gira e
    fica parado até completar 5 s. Se ele não detectar o laser, abaixe
    `CFG_LIMIAR_LUZ`. Se disparar sozinho com a luz ambiente, aumente o limiar.

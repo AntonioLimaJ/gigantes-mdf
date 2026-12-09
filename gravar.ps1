@@ -9,10 +9,17 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $raiz = $PSScriptRoot
+if (-not $raiz) { $raiz = Split-Path -Parent $MyInvocation.MyCommand.Path }
 Set-Location $raiz
 
 function Pausar { if (-not $env:GIGANTES_SEM_PAUSA) { Read-Host "`nPressione Enter para fechar" | Out-Null } }
 function Falhar([string]$msg) { Write-Host "`nERRO: $msg" -ForegroundColor Red; Pausar; exit 1 }
+
+# Qualquer erro inesperado aparece na tela em vez de a janela fechar sozinha.
+trap { Write-Host "`nERRO inesperado: $($_.Exception.Message)" -ForegroundColor Red; Write-Host $_.ScriptStackTrace; Pausar; exit 1 }
+
+Write-Host "Gigantes de MDF - gravador do Uno" -ForegroundColor Cyan
+Write-Host "Procurando ferramentas e portas (pode levar alguns segundos)..."
 
 # ---------- 1. Ferramentas (PATH ou as que vêm com o Arduino IDE) ----------
 function Achar([string]$exe) {
@@ -86,7 +93,7 @@ if ($gcc -and $objcopy) {
   Write-Host "Compilando..."
   New-Item -ItemType Directory -Force -Path "build" | Out-Null
   & $gcc -DF_CPU=16000000UL -mmcu=atmega328p -std=c11 -Os -Wall -Wextra `
-         -ffunction-sections -fdata-sections -Wl,--gc-sections `
+         -ffunction-sections -fdata-sections "-Wl,--gc-sections" `
          -o build\gigantes_mdf.elf src\main.c
   if ($LASTEXITCODE -ne 0) { Falhar "A compilação falhou. Veja as mensagens acima." }
   & $objcopy -O ihex -R .eeprom build\gigantes_mdf.elf build\gigantes_mdf.hex

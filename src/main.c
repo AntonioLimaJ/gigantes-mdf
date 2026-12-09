@@ -189,9 +189,6 @@ static void atualizarReceptor(uint32_t agora) {
   leiturasAltas = 0;
   --vidas;
   mostrarVidas();
-  if (vidas == 0) {
-    controlarLaser(false);  // Eliminado: robô totalmente inativo.
-  }
   instanteAcerto = agora;
   estado = GIRANDO;
   aplicarMovimento(DIREITA, CFG_PWM_GIRO);
@@ -208,7 +205,6 @@ static void interpretarComando(char comando) {
     return;
   }
   switch (comando) {
-    case 'T': controlarLaser(!laserLigado); break;
     case 'F': aplicarMovimento(FRENTE, CFG_PWM_MOVIMENTO); break;
     case 'B': aplicarMovimento(RE, CFG_PWM_MOVIMENTO); break;
     case 'L': aplicarMovimento(ESQUERDA, CFG_PWM_MOVIMENTO); break;
@@ -306,7 +302,7 @@ static void iniciarRobo(void) {
   TCCR1B = _BV(WGM12);
   TIMSK1 = 0;
   OCR1A = (uint16_t)(15625UL * CFG_LASER_MS / 1000UL - 1UL);
-  controlarLaser(false);
+  controlarLaser(true);  // Laser sempre ativo: 1 s aceso, 1 s apagado.
 
   // ADC: referência AVcc, canal ADC0, divisor 128 (125 kHz).
   ADMUX = _BV(REFS0);
